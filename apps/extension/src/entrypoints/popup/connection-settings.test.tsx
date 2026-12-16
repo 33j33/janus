@@ -29,13 +29,13 @@ import { readLocalPairingInfo } from "./local-pairing";
 
 const localLink = `${DEFAULT_DAEMON_WS_URL}/#${LOCAL_PAIRING_FRAGMENT_PREFIX}${v.daemon_id}.${v.device_id}.${v.key}`;
 const endpoint: RemoteEndpoint = {
-  url: "wss://browser.example/extension",
+  url: "wss://127.0.0.1:9443/extension",
   token: "a".repeat(43),
   deviceId: "b".repeat(32),
   expiresAt: "2099-01-01T00:00:00Z",
   renewAfter: "2098-01-01T00:00:00Z",
 };
-const pairing = `wss://other.example:8443/extension#${"c".repeat(43)}`;
+const pairing = `wss://localhost:8443/extension#${"c".repeat(43)}`;
 let remote: RemoteEndpoint | null;
 let storageFails: boolean;
 let portWriteFails: boolean;
@@ -173,7 +173,7 @@ it("only changes the form until saved, and cancels both mode and port drafts wit
   expect(document.querySelector('[data-slot="popup-current-connection"]')).toBeNull();
   expect(screen.queryByLabelText("本机端口")).toBeNull();
   fireEvent.change(screen.getByLabelText("配对链接"), { target: { value: pairing } });
-  expect(screen.getByText("将连接到：wss://other.example:8443/extension")).toBeTruthy();
+  expect(screen.getByText("将连接到：wss://localhost:8443/extension")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "取消修改" }));
   expect((screen.getByLabelText("本机端口") as HTMLInputElement).value).toBe(
     String(DEFAULT_DAEMON_PORT),
@@ -195,7 +195,7 @@ it("submits pairing on Enter, preserves the disabled switch and shows the config
   });
   expect(chrome.storage.local.set).not.toHaveBeenCalled();
   expect(document.querySelector('[data-slot="popup-current-connection"]')?.textContent).toBe(
-    "远程 · wss://other.example:8443/extension",
+    "远程 · wss://localhost:8443/extension",
   );
   expect((screen.getByLabelText("配对链接") as HTMLInputElement).value).toBe("");
   expect(document.body.textContent).not.toContain(pairing.split("#")[1]);

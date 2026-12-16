@@ -47,7 +47,7 @@ it("a late startup read cannot overwrite newer credentials", async () => {
   const callback = vi.fn();
   const watch = watchDaemonConnection(callback);
   await vi.waitFor(() => expect(readRemoteConnection).toHaveBeenCalledOnce());
-  const remote = { url: "wss://example.com/bsk", token: "a".repeat(43) };
+  const remote = { url: "wss://127.0.0.1/bsk", token: "a".repeat(43) };
   vi.mocked(readRemoteConnection).mockResolvedValueOnce(remote);
   changed({ revision: {} }, "local");
   await vi.waitFor(() => expect(callback).toHaveBeenCalledWith(remote.url, remote));
@@ -122,7 +122,7 @@ it.each([true, false])("recovers failed startup while preserving enabled=%s", as
 
   // Periodic storage recovery must also work without a settings-change event.
   vi.mocked(readRemoteConnection).mockResolvedValue({
-    url: "wss://example.com/bsk",
+    url: "wss://127.0.0.1/bsk",
     token: "a".repeat(43),
   });
   await vi.advanceTimersByTimeAsync(30_000);
@@ -132,7 +132,7 @@ it.each([true, false])("recovers failed startup while preserving enabled=%s", as
     expect(createSocket).not.toHaveBeenCalled();
     await controller.setConnectionEnabled(true);
   }
-  expect(createSocket).toHaveBeenCalledExactlyOnceWith("wss://example.com/bsk");
+  expect(createSocket).toHaveBeenCalledExactlyOnceWith("wss://127.0.0.1/bsk");
   watch.dispose();
   await controller.setConnectionEnabled(false);
 });

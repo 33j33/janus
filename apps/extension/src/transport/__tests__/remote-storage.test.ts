@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 let values: Record<string, unknown>;
 let storage: typeof import("../remote-storage");
 let databaseValue: unknown;
-const endpoint = { url: "wss://browser.example/extension", token: "a".repeat(43) };
+const endpoint = { url: "wss://127.0.0.1:9443/extension", token: "a".repeat(43) };
 
 beforeEach(async () => {
   vi.resetModules();

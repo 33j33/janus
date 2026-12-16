@@ -53,8 +53,8 @@ describe("remote pairing boundary", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("strips the pairing credential from the network URL", () => {
-    expect(parseRemoteEndpoint(`wss://gateway.example/bsk#${token}`)).toEqual({
-      url: "wss://gateway.example/bsk",
+    expect(parseRemoteEndpoint(`wss://127.0.0.1:8443/bsk#${token}`)).toEqual({
+      url: "wss://127.0.0.1:8443/bsk",
       token,
     });
   });
@@ -62,15 +62,25 @@ describe("remote pairing boundary", () => {
   it.each([
     `ws://example.com/bsk#${token}`,
     `https://example.com/#${token}`,
-    `wss://user:pass@example.com/#${token}`,
-    `wss://example.com/?token=secret#${token}`,
-    "wss://example.com/#short",
+    `wss://user:pass@127.0.0.1/#${token}`,
+    `wss://127.0.0.1/?token=secret#${token}`,
+    "wss://127.0.0.1/#short",
   ])("rejects unsafe pairing %s", (input) => {
     expect(() => parseRemoteEndpoint(input)).toThrow();
   });
 
   it.each(["localhost", "127.0.0.1", "[::1]"])("permits local development on %s", (host) => {
     expect(parseRemoteEndpoint(`ws://${host}:8080/bsk#${token}`).url).toBe(`ws://${host}:8080/bsk`);
+  });
+
+  // janus: remote mode is restricted to this machine.
+  it.each([
+    `wss://gateway.example/bsk#${token}`,
+    `wss://192.168.1.10:8443/bsk#${token}`,
+    `wss://127.0.0.1.evil.example/bsk#${token}`,
+  ])("rejects off-machine server %s", (input) => {
+    expect(() => parseRemoteEndpoint(input)).toThrow(/restricted to this machine/);
+    expect(() => readRemoteEndpoint({ url: input.split("#")[0], token })).toThrow();
   });
 
   it("does not turn a corrupt remote preference into a local connection", () => {
@@ -89,14 +99,14 @@ describe("remote pairing boundary", () => {
       },
     );
     const localUrl = `ws://localhost:${DEFAULT_DAEMON_PORT}`;
-    const remote = parseRemoteEndpoint(`wss://gateway.example/bsk#${token}`);
+    const remote = parseRemoteEndpoint(`wss://127.0.0.1:8443/bsk#${token}`);
     remoteSocket(remote.url, remote);
     remoteSocket(localUrl, null);
     expect(calls).toEqual([
       [remote.url, [`${REMOTE_AUTH_SUBPROTOCOL_PREFIX}${token}`]],
       [localUrl],
     ]);
-    expect(() => remoteSocket("wss://other.example/bsk", remote)).toThrow();
+    expect(() => remoteSocket("wss://localhost/bsk", remote)).toThrow();
     expect(calls).toHaveLength(2);
   });
 });

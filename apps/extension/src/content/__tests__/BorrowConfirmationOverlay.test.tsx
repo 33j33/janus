@@ -158,4 +158,35 @@ describe("BorrowConfirmationOverlay", () => {
     expect(onDeny).toHaveBeenCalledTimes(1);
     expect(onAllow).not.toHaveBeenCalled();
   });
+
+  // janus: page script can reach the open shadow root; synthetic clicks must not approve.
+  it("ignores script-dispatched clicks on allow", async () => {
+    const onAllow = vi.fn();
+    const onDeny = vi.fn();
+
+    render(
+      <BorrowConfirmationOverlay
+        requests={[
+          {
+            id: "req-3",
+            isActiveTab: true,
+            tabTitle: "Active Tab",
+            timeoutMs: 60_000,
+            onAllow,
+            onDeny,
+          },
+        ]}
+      />,
+    );
+
+    const allowButton = document.querySelector<HTMLButtonElement>(
+      '[data-slot="borrow-confirmation-allow-button"]',
+    );
+    expect(allowButton).not.toBeNull();
+    allowButton?.click();
+    allowButton?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await vi.advanceTimersByTimeAsync(150);
+    expect(onAllow).not.toHaveBeenCalled();
+    expect(onDeny).not.toHaveBeenCalled();
+  });
 });

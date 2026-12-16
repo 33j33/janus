@@ -83,6 +83,13 @@ async fn reply(ws: &mut Ws, request: RequestFrame, body: ResponseBody) {
 
 async fn start_with_protocol(protocol: &str) -> (tempfile::TempDir, Child, Ws) {
     let temp = tempfile::tempdir().unwrap();
+    // janus: these tests use an unpaired fake browser; opt this throwaway
+    // daemon into upstream's permissive mode.
+    std::fs::write(
+        temp.path().join("settings.json"),
+        br#"{"local_auth":"warn"}"#,
+    )
+    .unwrap();
     let mut daemon = command(
         temp.path(),
         &["daemon", "start", "--foreground", "--port", "0"],

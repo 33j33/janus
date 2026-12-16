@@ -213,10 +213,11 @@ export function createLocalAuthenticator(options: {
       (credential) => credential.role === "active" || credential.pending,
     );
     if (policy.skip || !offers.length) {
-      if (socket.readyState === 1) {
-        options.status({ state: "unverified_local", reason: policy.skip ? "skip" : "unpaired" });
-      }
-      return;
+      // janus: never drive the browser for an unverified local process; any
+      // program can listen on the daemon port. Pair with `bsk daemon pair`.
+      const status: LocalAuthStatus = { state: "pairing_required" };
+      options.status(status);
+      throw new LocalAuthError(status);
     }
     options.status({ state: "verifying" });
     try {

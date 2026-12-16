@@ -18,7 +18,9 @@ struct Settings {
 }
 pub fn read_mode(home: &Path) -> Result<LocalAuthMode> {
     let settings: Settings = super::json_store::read(&home.join("settings.json"))?;
-    Ok(settings.local_auth.unwrap_or_default())
+    // janus: a daemon with no explicit setting requires pairing instead of the
+    // upstream default (Warn), which admits unverified local clients.
+    Ok(settings.local_auth.unwrap_or(LocalAuthMode::Required))
 }
 fn write_mode(home: &Path, mode: LocalAuthMode) -> Result<()> {
     let path = home.join("settings.json");

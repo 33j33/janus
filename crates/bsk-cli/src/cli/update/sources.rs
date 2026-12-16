@@ -30,6 +30,15 @@ struct Sources<'a> {
 }
 
 pub(super) fn fetch_update_manifest() -> Result<UpdateManifest> {
+    // janus: built-in sources (Tencent COS + upstream GitHub) are never
+    // contacted. Updates require an explicit BSK_UPDATE_MANIFEST_URL; the
+    // normal path is rebuilding from the vetted janus checkout.
+    if std::env::var_os("BSK_UPDATE_MANIFEST_URL").is_none() {
+        anyhow::bail!(
+            "built-in update sources are disabled in this build; rebuild from your vetted \
+             janus checkout, or set BSK_UPDATE_MANIFEST_URL explicitly"
+        );
+    }
     let client = update_http_client(FETCH_TIMEOUT)?;
     Sources {
         domestic_manifest: DEFAULT_MANIFEST_URL,

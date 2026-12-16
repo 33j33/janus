@@ -20,7 +20,7 @@ vi.mock("../remote-storage", () => ({
 }));
 let changes: (changes: Record<string, unknown>, area: string) => void;
 const endpoint: RemoteEndpoint = {
-  url: "wss://gateway.example/api/v1/local-browser/extension",
+  url: "wss://127.0.0.1:8443/api/v1/local-browser/extension",
   token: "a".repeat(43),
   deviceId: "a".repeat(32),
   expiresAt: "2099-01-01T00:00:00Z",
@@ -74,7 +74,7 @@ describe("durable remote authorization", () => {
   it("exchanges a pairing link over HTTPS without putting credentials in the URL", async () => {
     const result = await activateRemoteEndpoint({ url: endpoint.url, token: endpoint.token });
     const [url, options] = vi.mocked(fetch).mock.calls[0];
-    expect(String(url)).toBe("https://gateway.example/api/v1/local-browser/extension/authorize");
+    expect(String(url)).toBe("https://127.0.0.1:8443/api/v1/local-browser/extension/authorize");
     expect(options?.redirect).toBe("error");
     expect(options?.credentials).toBe("omit");
     expect(options?.headers).toEqual(

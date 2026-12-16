@@ -613,7 +613,9 @@ fn l11b_revocation_during_auto_update_survives_process_handover() {
     assert!(matches!(
         probe(),
         ChallengeResponse::PairingRequired {
-            legacy_accepted: true,
+            // janus: pairing is required by default, so unverified legacy
+            // clients are not accepted after revocation.
+            legacy_accepted: false,
             ..
         }
     ));

@@ -1035,6 +1035,11 @@ fn spawn_update_check_task(
         if state.config.server.is_some() {
             return;
         }
+        // janus: no background update checks unless a manifest URL is
+        // explicitly configured (see cli/update/sources.rs).
+        if std::env::var_os("BSK_UPDATE_MANIFEST_URL").is_none() {
+            return;
+        }
         let cache_path = match paths::update_check_path() {
             Ok(path) => path,
             Err(err) => {

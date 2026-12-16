@@ -1,6 +1,6 @@
 import { useTranslation } from "@browser-skill/i18n/react";
 import { RiCloseLine } from "@remixicon/react";
-import { type TransitionEvent, useEffect, useRef, useState } from "react";
+import { type MouseEvent, type TransitionEvent, useEffect, useRef, useState } from "react";
 import logoUrl from "../../assets/logo.png";
 
 export interface BorrowRequestData {
@@ -83,7 +83,11 @@ function BorrowRequestItem({ request, isModal }: { request: BorrowRequestData; i
     onAllowRef.current();
   }
 
-  function handleAllow() {
+  function handleAllow(event: MouseEvent) {
+    // janus: the overlay lives in an open shadow root inside the page, so page
+    // script can call .click() on this button. Only a real user gesture may
+    // approve handing the tab to the agent.
+    if (!event.nativeEvent.isTrusted) return;
     triggerAllow();
   }
 
@@ -222,7 +226,7 @@ function ActionButtons({
   gapClass = "gap-2.5",
 }: {
   onDeny: () => void;
-  onAllow: () => void;
+  onAllow: (event: MouseEvent) => void;
   gapClass?: string;
 }) {
   const { t } = useTranslation("extension");

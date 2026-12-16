@@ -356,7 +356,7 @@ describe("connection reconfiguration with WSTransport", () => {
 
     // Reconfiguring to a remote endpoint (or different local port) clears auth backoff immediately.
     authenticate.mockResolvedValue(undefined);
-    const remoteUrl = "wss://gateway.example/api/v1/local-browser/extension";
+    const remoteUrl = "wss://127.0.0.1:8443/api/v1/local-browser/extension";
     await controller.reconfigureTransport(`remote:${remoteUrl}`, () => {
       transport.setUrl(remoteUrl);
     });

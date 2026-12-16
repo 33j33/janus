@@ -18,6 +18,13 @@ export const REMOTE_AUTH_PROTOCOL_PREFIX = REMOTE_AUTH_SUBPROTOCOL_PREFIX;
 export function parseRemoteEndpoint(input: string): RemoteEndpoint {
   const url = new URL(input.trim());
   const loopback = ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname);
+  // janus: remote mode may only target this machine; a pasted link must never
+  // hand browser control to an off-machine server.
+  if (!loopback) {
+    throw new Error(
+      "Remote connections are restricted to this machine (127.0.0.1, localhost, ::1)",
+    );
+  }
   if (url.protocol !== "wss:" && !(url.protocol === "ws:" && loopback)) {
     throw new Error("Remote connections require WSS (WS is allowed only on loopback)");
   }

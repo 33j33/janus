@@ -337,20 +337,58 @@ describe.skipIf(!process.env.BSK_TEST_CHROME)(
             );
             const borrowPromise = cli("tab", "borrow", "--session", sessionId, String(userTabId));
 
+            // janus: Allow ignores script-dispatched clicks (event.isTrusted), so a
+            // page cannot approve its own borrow. Prove that, then approve with a
+            // real CDP mouse click like a user would.
+            type Point = { x: number; y: number };
+            let allowPoint: Point | null = null;
             await expect
               .poll(
-                () =>
-                  tabEval<boolean>(
+                async () => {
+                  allowPoint = await tabEval<Point | null>(
                     userTabId,
                     `const host = document.querySelector('browser-skill-overlay');
                    const btn = host?.shadowRoot?.querySelector('[data-slot="borrow-confirmation-allow-button"]');
-                   if (!btn) return false;
+                   if (!btn) return null;
                    btn.click();
-                   return true;`,
-                  ),
+                   const r = btn.getBoundingClientRect();
+                   return r.width > 0 && r.height > 0
+                     ? { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+                     : null;`,
+                  );
+                  return allowPoint !== null;
+                },
                 { timeout: 10_000 },
               )
               .toBe(true);
+            // The script click above must not have settled the borrow.
+            expect(
+              await tabEval<boolean>(
+                userTabId,
+                `return document.querySelector('browser-skill-overlay')?.shadowRoot
+                   ?.querySelector('[data-slot="borrow-confirmation-allow-button"]') != null;`,
+              ),
+            ).toBe(true);
+
+            const userPageTargets = await send<{
+              targetInfos: { targetId: string; type: string; url: string }[];
+            }>("Target.getTargets");
+            const userPageTarget = userPageTargets.targetInfos.find(
+              (t) => t.type === "page" && t.url.endsWith("/borrow-candidate"),
+            )!;
+            const userPage = await send<{ sessionId: string }>("Target.attachToTarget", {
+              targetId: userPageTarget.targetId,
+              flatten: true,
+            });
+            const point = allowPoint as unknown as Point;
+            for (const type of ["mousePressed", "mouseReleased"]) {
+              await send(
+                "Input.dispatchMouseEvent",
+                { type, x: point.x, y: point.y, button: "left", clickCount: 1 },
+                userPage.sessionId,
+              );
+            }
+            await send("Target.detachFromTarget", { sessionId: userPage.sessionId });
 
             const borrowed = await borrowPromise;
             expect(borrowed.tab_id).toBe(userTabId);

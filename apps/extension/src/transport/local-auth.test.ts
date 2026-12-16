@@ -133,7 +133,7 @@ it("L03: duplicate fields cannot bypass verification of the parsed server proof"
 it.each([
   "fresh",
   "unused-link",
-])("%s profiles connect without an authentication probe", async (profile) => {
+])("%s profiles are refused without an authentication probe (janus)", async (profile) => {
   if (profile === "unused-link")
     await credentials.stageCredential(credentials.parseLocalPairing(link));
   const status = vi.fn();
@@ -143,9 +143,11 @@ it.each([
     status,
   });
   const socket = new Socket();
-  await authenticate(socket.ws(), new AbortController().signal);
+  await expect(authenticate(socket.ws(), new AbortController().signal)).rejects.toThrow(
+    "pairing_required",
+  );
   expect(socket.sent).toHaveLength(0);
-  expect(status).toHaveBeenLastCalledWith({ state: "unverified_local", reason: "unpaired" });
+  expect(status).toHaveBeenLastCalledWith({ state: "pairing_required" });
 });
 it("bounds reconnect offers while retaining the candidate for the current endpoint", async () => {
   const matching = await credentials.stageCredential(credentials.parseLocalPairing(link));
@@ -224,7 +226,7 @@ it.each(
     expect(status.mock.calls.some(([value]) => value.state === "unverified_local")).toBe(false);
   }
 });
-it("explicit skipping retains a pairing and sends no authentication probe", async () => {
+it("explicit skipping is refused, retains the pairing, and sends no probe (janus)", async () => {
   let record = await credentials.stageCredential(credentials.parseLocalPairing(link));
   record = await credentials.saveCandidate(record, { txn: v.txn, gen: 1, key: v.candidate });
   await credentials.promoteCandidate(record, { txn: v.txn, gen: 1 });
@@ -236,9 +238,11 @@ it("explicit skipping retains a pairing and sends no authentication probe", asyn
     status,
   });
   const socket = new Socket();
-  await authenticate(socket.ws(), new AbortController().signal);
+  await expect(authenticate(socket.ws(), new AbortController().signal)).rejects.toThrow(
+    "pairing_required",
+  );
   expect(socket.sent).toHaveLength(0);
-  expect(status).toHaveBeenLastCalledWith({ state: "unverified_local", reason: "skip" });
+  expect(status).toHaveBeenLastCalledWith({ state: "pairing_required" });
   expect((await credentials.readLocalState()).credentials).toHaveLength(1);
 });
 it("L08: activation durably saves and promotes the candidate before returning", async () => {

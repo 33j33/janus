@@ -109,7 +109,7 @@ describe("WSTransport", () => {
     factory.mockImplementationOnce(() => {
       throw new Error("Connection settings are unavailable");
     });
-    const t = new WSTransport({ url: "wss://example.com/bsk", webSocketFactory: factory });
+    const t = new WSTransport({ url: "wss://127.0.0.1/bsk", webSocketFactory: factory });
     await expect(t.connect()).rejects.toThrow("Connection settings are unavailable");
     expect(t.state).toBe("disconnected");
     expect(FakeSocket.instances).toHaveLength(0);
@@ -122,7 +122,7 @@ describe("WSTransport", () => {
 
   it("rejects an existing connect promise if the next physical attempt is blocked", async () => {
     const factory = vi.fn((url: string) => new FakeSocket(url) as unknown as WebSocket);
-    const t = new WSTransport({ url: "wss://example.com/bsk", webSocketFactory: factory });
+    const t = new WSTransport({ url: "wss://127.0.0.1/bsk", webSocketFactory: factory });
     const pending = t.connect();
     const rejected = expect(pending).rejects.toThrow("Connection settings are unavailable");
     lastSocket().serverClose();
@@ -411,10 +411,10 @@ it("resets auth backoff on setUrl() and disconnect()", async () => {
   await expect(first).rejects.toThrow("server_unverified");
   await expect(t.connect()).rejects.toThrow("backoff");
 
-  expect(t.setUrl("wss://gateway.example/api/v1/local-browser/extension")).toBe(true);
+  expect(t.setUrl("wss://127.0.0.1:8443/api/v1/local-browser/extension")).toBe(true);
   authenticate.mockResolvedValue(undefined);
   const switched = t.connect();
-  expect(lastSocket().url).toBe("wss://gateway.example/api/v1/local-browser/extension");
+  expect(lastSocket().url).toBe("wss://127.0.0.1:8443/api/v1/local-browser/extension");
   lastSocket().open();
   await switched;
   expect(t.state).toBe("connected");

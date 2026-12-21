@@ -55,6 +55,10 @@ mkdir -p "$out"
 echo "==> Building bsk (release, locked) at ${commit:0:8}"
 cargo build --release -p bsk --locked
 
+echo "==> Installing locked JS dependencies (no install scripts)"
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm --filter @browser-skill/extension exec wxt prepare
+
 echo "==> Building extension zips"
 pnpm ext:build:zip
 pnpm ext:zip:firefox

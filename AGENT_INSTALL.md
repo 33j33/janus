@@ -112,9 +112,11 @@ go to Step 4.
 If the intended browser is already connected, continue to Step 5.
 
 If the Janus extension is not installed, have the user download
-`janus-extension-<version>-chrome.zip` (or `-firefox.zip`) from the
+`janus-extension-<version>-chrome.zip` from the
 [Janus releases](https://github.com/33j33/janus/releases), unzip it into a folder they
-will keep, and load it with **Load unpacked** (see [docs/janus.md](docs/janus.md)).
+will keep, and load it with **Load unpacked**. For Firefox, use
+`janus-extension-<version>-firefox.zip` via `about:debugging` → **Load Temporary Add-on**
+(see [docs/janus.md](docs/janus.md)).
 Alternatively build it from the user's reviewed
 janus checkout (`pnpm install --frozen-lockfile --ignore-scripts && pnpm ext:build`)
 and loaded with **Load unpacked** (`apps/extension/dist/chrome-mv3`) in

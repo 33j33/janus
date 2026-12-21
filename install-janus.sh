@@ -28,7 +28,7 @@ if [ "$TAG" = "latest" ]; then
   [ -z "${JANUS_BASE_URL:-}" ] || fail "JANUS_BASE_URL requires JANUS_VERSION"
   TAG="$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" \
     | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n 1)"
-  [ -n "$TAG" ] || fail "could not find the latest release of $REPO"
+  [ -n "$TAG" ] || fail "could not find the latest release of $REPO (no published release yet, or the repo is not public)"
 fi
 case "$TAG" in
   janus-v*-j*) ;;

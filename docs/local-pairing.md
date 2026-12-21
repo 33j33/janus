@@ -1,17 +1,17 @@
 # Local browser pairing
 
-Local pairing is optional. Fresh installs, existing users and independent CLI or
-extension upgrades can keep using an unpaired local connection. The popup shows
-**Connected · Unpaired**, explains the identity risk and offers **Pair**. Its
-circled warning icon opens the [official security overview](https://browserskill.weixin.qq.com/#security).
-There is no migration deadline or required upgrade order for unpaired local use.
+**Janus:** local pairing is required. The daemon and the extension refuse unpaired
+connections; run `bsk daemon pair` and paste the link into
+**Connection settings → Pairing link**. (Upstream BrowserSkill makes pairing optional.
+`bsk daemon trust-local on` relaxes only the daemon; the Janus extension always
+requires pairing.)
 
 ## Why pair?
 
 An unpaired connection does not prove who is at the other end. Malicious local
 software may impersonate a daemon or browser peer. Pairing adds mutual identity
-proof before browser registration or tool traffic. It is an optional security
-improvement; leaving it off retains the impersonation risk.
+proof before browser registration or tool traffic. In Janus it is a security
+requirement; upstream leaves it optional, which retains the impersonation risk.
 
 An existing pairing never falls back automatically when verification fails,
 including when a peer claims to be an old daemon. Saved candidate keys are also
@@ -102,6 +102,9 @@ the original link to recover its candidate or issue an explicit replacement.
 
 ## Explicitly skipping verification
 
+> [!NOTE]
+> **Janus:** the extension refuses to connect while **Skip local verification** is on (it reports pairing required), so skipping cannot be used to run unverified. `bsk daemon trust-local on` only relaxes the daemon. The rest of this section describes upstream behaviour.
+
 In the extension's **Advanced** settings, **Skip local verification** requires a
 confirmation. The daemon must separately allow it with `bsk daemon trust-local on`.
 This permits local programs to impersonate either endpoint. The popup keeps an
@@ -119,19 +122,15 @@ you can switch back without a new link; after expiry, pair with the server again
 
 ## Compatibility and security boundaries
 
-The CLI defaults to **Warn**: unpaired local connections remain available without
-an authentication probe. The extension uses the same rule for fresh installs and
-upgrades. Eligibility flags, previous versions and compatibility deadlines do not
+The Janus CLI defaults to **Required**, and the extension also refuses unpaired
+connections. (Upstream defaults to **Warn**, where unpaired local connections remain
+available without an authentication probe.) Eligibility flags, previous versions and compatibility deadlines do not
 control whether an unpaired browser can connect.
 
 After activation, an unverified connection cannot claim that paired browser's
 identity, including after its key is revoked. This does not force unrelated old
 extensions to pair. Explicit TrustLocal mode bypasses this protection; the daemon
 and extension both retain their separately confirmed bypass controls.
-
-Users who want to reject every unpaired connection can explicitly run
-`bsk daemon trust-local off`, which selects **Required**. Neither installing nor
-pairing a browser automatically enables that policy for other browsers.
 
 Local pairing protects the connection, not the OS account or websites. It does
 not defend against a process that can read the user's browser profile or bsk

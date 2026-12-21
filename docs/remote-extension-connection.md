@@ -20,9 +20,9 @@ bsk daemon start
 # Equivalent: bsk daemon start --mode local
 ```
 
-It listens on loopback and permits unpaired local connections by default. Local
-pairing is optional: run `bsk daemon pair` and paste the local link into the
-extension’s connection settings to verify identity. See [local pairing](local-pairing.md).
+It listens on loopback and, in Janus, requires local pairing by default: run
+`bsk daemon pair` and paste the local link into the extension’s connection settings.
+Unpaired connections are refused. See [local pairing](local-pairing.md).
 Remote connections still require pairing; local keys and remote grants are separate.
 
 Select **Local connection** to leave a remote connection; this ends its current

@@ -3,7 +3,7 @@
 >
 > **Differences from upstream:**
 > - **No built-in auto-update.** `bsk update` and the daemon never contact Tencent's servers or upstream releases; updates come only from rebuilding a reviewed checkout (or an explicit `BSK_UPDATE_MANIFEST_URL`).
-> - **Local pairing is required by default** in both the daemon and the extension. Run `bsk daemon pair` and paste the link into the extension (`bsk daemon trust-local on` restores upstream behaviour).
+> - **Local pairing is required by default** in both the daemon and the extension. Run `bsk daemon pair` and paste the link into the extension. `bsk daemon trust-local on` relaxes only the daemon; the Janus extension always requires pairing.
 > - **The extension's Remote mode only accepts this machine** (`127.0.0.1`, `localhost`, `::1`).
 > - **Tab-borrow approval needs a real click.** Page scripts cannot approve it.
 >

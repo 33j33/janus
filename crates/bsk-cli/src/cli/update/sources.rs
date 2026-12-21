@@ -16,7 +16,23 @@ struct SourcesFailed {
     message: String,
 }
 
+/// janus: returned when no `BSK_UPDATE_MANIFEST_URL` is set. Typed so the CLI
+/// shows a rebuild hint instead of the generic "is the daemon running?" hint.
+#[derive(Debug, thiserror::Error)]
+#[error(
+    "built-in update sources are disabled in this build; rebuild from your vetted \
+     janus checkout, or set BSK_UPDATE_MANIFEST_URL explicitly"
+)]
+struct UpdatesDisabled;
+
+const UPDATES_DISABLED_HINT: &str = "rebuild bsk from your reviewed janus checkout \
+     (`cargo build --release -p bsk --locked`), install it over your current bsk, \
+     then run `bsk daemon restart`";
+
 pub(crate) fn recovery_hint(error: &anyhow::Error) -> Option<&'static str> {
+    if error.downcast_ref::<UpdatesDisabled>().is_some() {
+        return Some(UPDATES_DISABLED_HINT);
+    }
     error.downcast_ref::<SourcesFailed>().map(|_| RECOVERY_HINT)
 }
 
@@ -34,10 +50,7 @@ pub(super) fn fetch_update_manifest() -> Result<UpdateManifest> {
     // contacted. Updates require an explicit BSK_UPDATE_MANIFEST_URL; the
     // normal path is rebuilding from the vetted janus checkout.
     if std::env::var_os("BSK_UPDATE_MANIFEST_URL").is_none() {
-        anyhow::bail!(
-            "built-in update sources are disabled in this build; rebuild from your vetted \
-             janus checkout, or set BSK_UPDATE_MANIFEST_URL explicitly"
-        );
+        return Err(UpdatesDisabled.into());
     }
     let client = update_http_client(FETCH_TIMEOUT)?;
     Sources {

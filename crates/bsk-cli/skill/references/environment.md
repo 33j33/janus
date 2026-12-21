@@ -12,7 +12,7 @@ with `bsk --version` (or its absolute path with `--version`).
 
 ## Remote connection
 
-For remote setup or pairing, follow the [remote guide](https://github.com/Tencent/BrowserSkill/blob/main/docs/remote-extension-connection.md).
+For remote setup or pairing, follow the [remote guide](https://github.com/33j33/janus/blob/main/docs/remote-extension-connection.md).
 
 ## Local daemon startup
 

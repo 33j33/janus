@@ -309,12 +309,8 @@ class BaselineTests(unittest.TestCase):
             self.assertIn("__AVX2__", str(ctx.exception))
             self.assertIn("__BMI2__", str(ctx.exception))
 
-    def test_release_workflow_pins_linux_x86_64_baseline(self):
-        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/release-cli.yml").read_text(encoding="utf-8")
-        self.assertIn("- target: x86_64-unknown-linux-musl\n            os: ubuntu-24.04", workflow)
-        self.assertIn("CFLAGS_x86_64_unknown_linux_musl: -march=x86-64 -mtune=generic", workflow)
-        self.assertIn("CXXFLAGS_x86_64_unknown_linux_musl: -march=x86-64 -mtune=generic", workflow)
-        self.assertIn("scripts/check-x86-64-baseline.py", workflow)
+    # janus: upstream's release-cli.yml was removed; re-add this check against
+    # janus's own release workflow once it exists.
 
 
 if __name__ == "__main__":

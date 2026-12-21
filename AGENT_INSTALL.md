@@ -26,6 +26,10 @@ export PATH="${BSK_INSTALL_DIR:-$HOME/.local/bin}:$PATH"
 bsk --version
 ```
 
+On Windows (PowerShell), run the same `cargo build`, then copy `target\release\bsk.exe` to
+`$HOME\.local\bin\bsk.exe` (create the folder if needed), add that folder to the user `PATH`,
+open a new terminal and run `bsk --version`.
+
 Janus disables `bsk update`; to upgrade, rebuild from a newly reviewed checkout.
 A running agent may retain its old PATH; use the absolute path
 (`~/.local/bin/bsk` by default) if needed.

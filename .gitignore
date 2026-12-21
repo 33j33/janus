@@ -25,3 +25,4 @@ evals/browser/agents.local.json
 # Environment
 .env.local
 .env.*.local
+release/

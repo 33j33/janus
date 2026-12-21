@@ -7,7 +7,7 @@
 > - **The extension's Remote mode only accepts this machine** (`127.0.0.1`, `localhost`, `::1`).
 > - **Tab-borrow approval needs a real click.** Page scripts cannot approve it.
 >
-> The store links and install script below install **upstream** BrowserSkill, not Janus. Janus currently has no prebuilt releases; build the CLI (`cargo build --release -p bsk --locked`) and the extension (`pnpm install --frozen-lockfile --ignore-scripts && pnpm ext:build`, then **Load unpacked** `apps/extension/dist/chrome-mv3`). Issues are disabled on this fork. Bugs in upstream behaviour belong with [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill/issues); please don't report Janus-specific changes there.
+> The store links and install script below install **upstream** BrowserSkill, not Janus. Install Janus from this repo's [Releases](https://github.com/33j33/janus/releases) (macOS arm64 CLI via `install-janus.sh`, Chrome and Firefox extension zips) or build it from source; see **[docs/janus.md](docs/janus.md)** for both. Issues are disabled on this fork. Bugs in upstream behaviour belong with [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill/issues); please don't report Janus-specific changes there.
 
 # BrowserSkill
 
@@ -115,7 +115,7 @@ The guide covers building the CLI from source, skill setup, pairing, connection 
 
 #### 1. Install the CLI
 
-Janus has no prebuilt releases or install script. Build it from your reviewed checkout (Rust toolchain required). Do not use Tencent's `install.sh` / `install.ps1`; they install upstream BrowserSkill.
+On an Apple Silicon Mac, install the latest Janus release with `curl -fsSL https://raw.githubusercontent.com/33j33/janus/main/install-janus.sh | sh` (it verifies the release checksum). Otherwise build it from your reviewed checkout (Rust toolchain required), as below. Do not use Tencent's `install.sh` / `install.ps1`; they install upstream BrowserSkill. See [docs/janus.md](docs/janus.md).
 
 ```sh
 cargo build --release -p bsk --locked
@@ -322,7 +322,7 @@ These features offer export and deletion. Stopping a task or disconnecting does 
 ## Updating
 
 > [!NOTE]
-> **Janus:** `bsk update` and the daemon's automatic updates are disabled (they work only with an explicit `BSK_UPDATE_MANIFEST_URL`). To update, pull and review upstream changes in your janus checkout, then rebuild and reinstall the CLI (`cargo build --release -p bsk --locked`, then `install` it as in Manual setup), run `bsk daemon restart`, rebuild the extension (`pnpm ext:build`) and click **reload** on it in `chrome://extensions`. The `bsk update`, download-source, auto-update and browser-store instructions below describe upstream BrowserSkill and do not apply to Janus.
+> **Janus:** `bsk update` and the daemon's automatic updates are disabled (they work only with an explicit `BSK_UPDATE_MANIFEST_URL`). To update from a release, run `install-janus.sh` again, run `bsk daemon restart`, and replace and reload the extension. To update from source, pull and review upstream changes in your janus checkout, then rebuild and reinstall the CLI (`cargo build --release -p bsk --locked`, then `install` it as in Manual setup), run `bsk daemon restart`, rebuild the extension (`pnpm ext:build`) and click **reload** on it in `chrome://extensions`. The `bsk update`, download-source, auto-update and browser-store instructions below describe upstream BrowserSkill and do not apply to Janus.
 
 **Keep the CLI, running daemon, and browser extension on matching protocol 2.x releases (current `2.1`, compatible with `2.0`).** Updating only the binary leaves a foreground or externally managed daemon on its previous version until its host restarts it.
 

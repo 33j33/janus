@@ -25,6 +25,7 @@ the CLI from the user's reviewed janus checkout (Rust toolchain required):
 
 ```bash
 cargo build --release -p bsk --locked
+mkdir -p "${BSK_INSTALL_DIR:-$HOME/.local/bin}"
 install -m 0755 target/release/bsk "${BSK_INSTALL_DIR:-$HOME/.local/bin}/bsk"
 export PATH="${BSK_INSTALL_DIR:-$HOME/.local/bin}:$PATH"
 bsk --version
@@ -107,6 +108,8 @@ janus checkout (`pnpm install --frozen-lockfile --ignore-scripts && pnpm ext:bui
 and loaded with **Load unpacked** (`apps/extension/dist/chrome-mv3`) in
 `chrome://extensions`. Do not send the user to the Chrome Web Store, Edge Add-ons
 or Tencent's GitHub Releases: those install upstream BrowserSkill, not Janus.
+For Firefox, build with `pnpm ext:build:firefox` and load
+`apps/extension/dist/firefox-mv3` (see [docs/firefox.md](docs/firefox.md)).
 
 - **Local:** enable the connection, then pair it: Janus requires local pairing and
   refuses unpaired connections.

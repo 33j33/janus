@@ -105,29 +105,23 @@ For local automation, you need **an AI agent + the `bsk` CLI + the browser exten
 Send this to your agent:
 
 ```text
-Set up browser-skill on this machine by following https://raw.githubusercontent.com/Tencent/BrowserSkill/main/AGENT_INSTALL.md
+Set up Janus (browser-skill / bsk) on this machine by following AGENT_INSTALL.md in my reviewed janus checkout (https://github.com/33j33/janus/blob/main/AGENT_INSTALL.md). Do not use Tencent's installers or store listings.
 ```
 
-The guide covers CLI installation, skill setup, connection checks, and a first browser task. You will still need to install the extension in the browser you want to use:
-
-**[Install for Chrome](https://chromewebstore.google.com/detail/hhcmgoofomhgciiibhipgmgkgnoenaoi)** · **[Install for Edge](https://microsoftedge.microsoft.com/addons/detail/browserskill/emacgiaaaiojkkpkddmmdfhmokgmnikg)** · **[Firefox guide & builds](docs/firefox.md)**
+The guide covers building the CLI from source, skill setup, pairing, connection checks, and a first browser task. The Janus extension is not in any store: build it and **Load unpacked** (see the notice at the top; for Firefox see the [Firefox guide](docs/firefox.md)).
 
 <details>
 <summary><b>Manual setup</b></summary>
 
 #### 1. Install the CLI
 
-macOS / Linux:
+Janus has no prebuilt releases or install script. Build it from your reviewed checkout (Rust toolchain required). Do not use Tencent's `install.sh` / `install.ps1`; they install upstream BrowserSkill.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Tencent/BrowserSkill/main/install.sh | sh
+cargo build --release -p bsk --locked
+mkdir -p "${BSK_INSTALL_DIR:-$HOME/.local/bin}"
+install -m 0755 target/release/bsk "${BSK_INSTALL_DIR:-$HOME/.local/bin}/bsk"
 export PATH="${BSK_INSTALL_DIR:-$HOME/.local/bin}:$PATH"
-```
-
-Windows PowerShell:
-
-```powershell
-irm https://raw.githubusercontent.com/Tencent/BrowserSkill/main/install.ps1 | iex
 ```
 
 By default, the binary is installed under `~/.local/bin`. Check it in the terminal or agent environment that will use it:
@@ -321,6 +315,9 @@ These features offer export and deletion. Stopping a task or disconnecting does 
 
 ## Updating
 
+> [!NOTE]
+> **Janus:** `bsk update` and the daemon's automatic updates are disabled (they work only with an explicit `BSK_UPDATE_MANIFEST_URL`). To update, pull and review upstream changes in your janus checkout, then rebuild and reinstall the CLI (`cargo build --release -p bsk --locked`, then `install` it as in Manual setup), run `bsk daemon restart`, rebuild the extension (`pnpm ext:build`) and click **reload** on it in `chrome://extensions`. The `bsk update`, download-source, auto-update and browser-store instructions below describe upstream BrowserSkill and do not apply to Janus.
+
 **Keep the CLI, running daemon, and browser extension on matching protocol 2.x releases (current `2.1`, compatible with `2.0`).** Updating only the binary leaves a foreground or externally managed daemon on its previous version until its host restarts it.
 
 Scripts and agents should follow the [shared-control workflow](crates/bsk-cli/skill/references/cooperation.md): after initial navigation, synchronize with `bsk cooperate sync` and pass its `context_id` as `--context`. Target-policy DOM actions can reuse that context across actions and supplementary reads; use `--expect` to protect decision facts. Scripts, untargeted keys and visual actions also require the sync's `observation_id` as `--observation`. Synchronize again after human intervention or navigation. Select `--policy strict` on the first sync to retain one action per context. Reload the updated skill before continuing.
@@ -393,7 +390,7 @@ The CLI is built under `target/release/`; load `apps/extension/dist/chrome-mv3/`
 | `packages/ui`, `packages/i18n`, `packages/vom` | Shared UI, localization, and page observation |
 | `evals/browser` | Local test pages and browser capability evaluations |
 
-Run `cargo test --workspace --locked`, `pnpm ext:test`, and `pnpm lint` for the relevant checks. See the [browser evaluation guide](evals/browser/README.md) for reproducible browser cases. Bug reports and focused contributions are welcome through [GitHub Issues](https://github.com/Tencent/BrowserSkill/issues) and pull requests; remove sensitive data before attaching browser evidence.
+Run `cargo test --workspace --locked`, `pnpm ext:test`, and `pnpm lint` for the relevant checks. See the [browser evaluation guide](evals/browser/README.md) for reproducible browser cases. Issues are disabled on this fork. Report upstream-behaviour bugs to [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill/issues), not Janus-specific changes; remove sensitive data before attaching browser evidence.
 
 For substantial changes to browser interactions, observations, control policy, or CLI/extension communication, we recommend the optional [Agent-driven PR self-check](evals/browser/README.md#optional-agent-driven-pr-self-check) before opening a PR. It tests your current branch through Bsk and records end-to-end evidence. This is not a requirement for opening or merging a PR and does not replace the checks above.
 
@@ -479,8 +476,7 @@ Janus is built on the work of the upstream BrowserSkill contributors below. Than
 <!-- CONTRIBUTORS:END -->
 
 <p align="center">
-  <a href="https://github.com/Tencent/BrowserSkill/graphs/contributors">See contributions on GitHub</a> ·
-  <a href="https://github.com/Tencent/BrowserSkill/issues">Share an issue or idea</a>
+  <a href="https://github.com/Tencent/BrowserSkill/graphs/contributors">See upstream contributions on GitHub</a>
 </p>
 
 ## License

@@ -52,7 +52,7 @@ export default defineConfig({
   },
   manifest: ({ browser }) => {
     const common = {
-      name: "BrowserSkill",
+      name: "Janus",
       description:
         "Let AI agents use your logged-in browser in a separate Agent Window—without interrupting your work. Powered by the bsk CLI.",
       host_permissions: ["<all_urls>"],
@@ -65,7 +65,7 @@ export default defineConfig({
         128: "icon/logo.png",
       },
       action: {
-        default_title: "BrowserSkill",
+        default_title: "Janus",
         default_icon: {
           16: "icon/logo.png",
           32: "icon/logo.png",
@@ -100,7 +100,7 @@ export default defineConfig({
         },
         browser_specific_settings: {
           gecko: {
-            id: "wxg_prc_cpg@tencent.com",
+            id: "janus@33j33.github.io",
             strict_min_version: "153.0",
             data_collection_permissions: {
               required: ["websiteContent", "websiteActivity", "browsingActivity"],

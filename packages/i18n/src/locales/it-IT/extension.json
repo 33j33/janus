@@ -100,7 +100,7 @@
       "copyButton": "Copia le istruzioni di registrazione",
       "copied": "Copiato",
       "hintDisconnected": "Disponibile una volta connesso",
-      "promptTemplate": "Usa la CLI `bsk` di Janus per registrare le azioni del browser che sto per mostrare.\n\nPassaggi:\n1. Esegui: {{command}}\n2. Una volta confermato l'avvio, opererò io stesso nella finestra aperta.\n3. Dopo aver cliccato su Fine, leggi il pacchetto `./trace` scritto (`trace.json` + `states/`) e riassumi cosa ho fatto."
+      "promptTemplate": "Usa la CLI `bsk` di Janus (browser-skill) per registrare le azioni del browser che sto per mostrare.\n\nPassaggi:\n1. Esegui: {{command}}\n2. Una volta confermato l'avvio, opererò io stesso nella finestra aperta.\n3. Dopo aver cliccato su Fine, leggi il pacchetto `./trace` scritto (`trace.json` + `states/`) e riassumi cosa ho fatto."
     },
     "interaction": {
       "title": "Impostazioni di automazione",
@@ -158,7 +158,7 @@
       "unavailableHint": "Collega questo profilo del browser a bsk per copiarne le istruzioni.",
       "copyButton": "Copia istruzioni",
       "copyFailed": "Impossibile copiare le istruzioni. Riprova.",
-      "promptTemplate": "Per questa attività, usa Janus nel browser {{name}} (ID istanza: {{instanceId}}). Avvia ogni nuova sessione di questa attività con l'interfaccia appropriata:\nCLI: {{command}}\nMCP: {{toolCall}}\nCon gli strumenti MCP, chiama lo strumento senza eseguire separatamente il comando CLI.\nSe questa istanza non è connessa, fermati e chiedimi di riconnettere questo profilo. Non omettere --browser / browser e non passare a un'altra istanza.",
+      "promptTemplate": "Per questa attività, usa Janus (browser-skill / `bsk`) nel browser {{name}} (ID istanza: {{instanceId}}). Avvia ogni nuova sessione di questa attività con l'interfaccia appropriata:\nCLI: {{command}}\nMCP: {{toolCall}}\nCon gli strumenti MCP, chiama lo strumento senza eseguire separatamente il comando CLI.\nSe questa istanza non è connessa, fermati e chiedimi di riconnettere questo profilo. Non omettere --browser / browser e non passare a un'altra istanza.",
       "title": "Browser attuale",
       "unnamed": "Browser senza nome"
     },
@@ -437,7 +437,7 @@
     "disconnected": "Connetti il browser per avviare il debug.",
     "emptyTitle": "Inizia con un'attività di debug",
     "emptyHelp": "Indica all'agente il sito web e il problema. Può creare un'attività e avviare l'acquisizione.",
-    "prompt": "Usa il debug dei siti web di Janus. Avvia l'acquisizione prima di visitare la pagina e riprodurre il problema. Registra richieste, risposte, console e contesto della pagina; analizza il problema sulla base dei dati raccolti. Arresta l'acquisizione ed esporta i risultati affinché io possa consultarli.",
+    "prompt": "Usa il debug dei siti web di Janus (browser-skill / `bsk`). Avvia l'acquisizione prima di visitare la pagina e riprodurre il problema. Registra richieste, risposte, console e contesto della pagina; analizza il problema sulla base dei dati raccolti. Arresta l'acquisizione ed esporta i risultati affinché io possa consultarli.",
     "copyPrompt": "Copia istruzioni per l'agente",
     "copied": "Copiato",
     "copyFailed": "Copia non riuscita. Riprova.",

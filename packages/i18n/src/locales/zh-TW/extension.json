@@ -100,7 +100,7 @@
       "copyButton": "複製錄製指令",
       "copied": "已複製",
       "hintDisconnected": "連線後可用",
-      "promptTemplate": "用 Janus 的 `bsk` CLI 錄製我接下來的瀏覽器操作。\n\n步驟：\n1. 執行：{{command}}\n2. 你確認已開始後，我會在開啟的視窗裡自行操作。\n3. 我按下「完成」後，讀取寫出的 `./trace` 目錄套件（`trace.json` + `states/`），總結我做了什麼。"
+      "promptTemplate": "用 Janus (browser-skill) 的 `bsk` CLI 錄製我接下來的瀏覽器操作。\n\n步驟：\n1. 執行：{{command}}\n2. 你確認已開始後，我會在開啟的視窗裡自行操作。\n3. 我按下「完成」後，讀取寫出的 `./trace` 目錄套件（`trace.json` + `states/`），總結我做了什麼。"
     },
     "interaction": {
       "title": "自動化設定",
@@ -158,7 +158,7 @@
       "unavailableHint": "將此瀏覽器設定檔連線到 bsk 後即可複製指令。",
       "copyButton": "複製指令",
       "copyFailed": "無法複製指令，請再試一次。",
-      "promptTemplate": "本次工作使用 Janus 的瀏覽器 {{name}}（實例 ID：{{instanceId}}）。每次為本工作建立新工作階段時，請依使用的介面執行：\nCLI：{{command}}\nMCP：{{toolCall}}\n使用 MCP 工具時，請呼叫上述工具，不要另外執行 CLI 指令。\n若此實例未連線，請停止並要求我重新連線此設定檔。請勿省略 --browser / browser，也不要切換至其他實例。",
+      "promptTemplate": "本次工作使用 Janus (browser-skill / `bsk`) 的瀏覽器 {{name}}（實例 ID：{{instanceId}}）。每次為本工作建立新工作階段時，請依使用的介面執行：\nCLI：{{command}}\nMCP：{{toolCall}}\n使用 MCP 工具時，請呼叫上述工具，不要另外執行 CLI 指令。\n若此實例未連線，請停止並要求我重新連線此設定檔。請勿省略 --browser / browser，也不要切換至其他實例。",
       "title": "目前瀏覽器",
       "unnamed": "未命名瀏覽器"
     },
@@ -437,7 +437,7 @@
     "disconnected": "請先連線瀏覽器，再開始偵錯。",
     "emptyTitle": "從一項偵錯工作開始",
     "emptyHelp": "告訴 Agent 網站網址與遇到的問題，Agent 就能建立工作並開始擷取。",
-    "prompt": "請使用 Janus 的網站偵錯功能。在開啟頁面並重現問題前先開始擷取，記錄請求、回應、主控台訊息與頁面情境，再依據證據調查問題。最後停止擷取並匯出結果，讓我檢視。",
+    "prompt": "請使用 Janus (browser-skill / `bsk`) 的網站偵錯功能。在開啟頁面並重現問題前先開始擷取，記錄請求、回應、主控台訊息與頁面情境，再依據證據調查問題。最後停止擷取並匯出結果，讓我檢視。",
     "copyPrompt": "複製 Agent 指令",
     "copied": "已複製",
     "copyFailed": "複製失敗，請再試一次。",

@@ -100,7 +100,7 @@
       "copyButton": "Copy recording instructions",
       "copied": "Copied",
       "hintDisconnected": "Available when connected",
-      "promptTemplate": "Use Janus's `bsk` CLI to record the browser actions I'm about to demonstrate.\n\nSteps:\n1. Run: {{command}}\n2. Once you confirm it's started, I'll operate in the opened window myself.\n3. After I click Finish, read the written `./trace` bundle (`trace.json` + `states/`) and summarize what I did."
+      "promptTemplate": "Use Janus (browser-skill)'s `bsk` CLI to record the browser actions I'm about to demonstrate.\n\nSteps:\n1. Run: {{command}}\n2. Once you confirm it's started, I'll operate in the opened window myself.\n3. After I click Finish, read the written `./trace` bundle (`trace.json` + `states/`) and summarize what I did."
     },
     "interaction": {
       "title": "Automation settings",
@@ -158,7 +158,7 @@
       "unavailableHint": "Connect this browser profile to bsk to copy its instructions.",
       "copyButton": "Copy instructions",
       "copyFailed": "Could not copy the instructions. Please try again.",
-      "promptTemplate": "For this task, use Janus in browser {{name}} (instance ID: {{instanceId}}). Start every new session for this task with the appropriate interface:\nCLI: {{command}}\nMCP: {{toolCall}}\nWith MCP tools, use the tool call instead of running the CLI command separately.\nIf this instance is not connected, stop and ask me to reconnect this profile. Do not omit --browser / browser or switch to another instance.",
+      "promptTemplate": "For this task, use Janus (browser-skill / `bsk`) in browser {{name}} (instance ID: {{instanceId}}). Start every new session for this task with the appropriate interface:\nCLI: {{command}}\nMCP: {{toolCall}}\nWith MCP tools, use the tool call instead of running the CLI command separately.\nIf this instance is not connected, stop and ask me to reconnect this profile. Do not omit --browser / browser or switch to another instance.",
       "title": "Current browser",
       "unnamed": "Unnamed browser"
     },
@@ -437,7 +437,7 @@
     "disconnected": "Connect the browser to start debugging.",
     "emptyTitle": "Start with a debugging task",
     "emptyHelp": "Tell your agent the website and the issue. It can create a task and start capture.",
-    "prompt": "Use Janus website debugging. Start capture before visiting the page and reproducing the issue. Record requests, responses, console and page context; investigate using the evidence. Stop capture and export the results for me to review.",
+    "prompt": "Use Janus (browser-skill / `bsk`) website debugging. Start capture before visiting the page and reproducing the issue. Record requests, responses, console and page context; investigate using the evidence. Stop capture and export the results for me to review.",
     "copyPrompt": "Copy agent prompt",
     "copied": "Copied",
     "copyFailed": "Copy failed. Try again.",

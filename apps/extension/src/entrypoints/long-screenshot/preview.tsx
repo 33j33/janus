@@ -51,7 +51,7 @@ export function Preview() {
           setImageUrl(objectUrl);
         }
         setShot(value);
-        document.title = `${value.title} · BrowserSkill`;
+        document.title = `${value.title} · Janus`;
       })
       .catch(() => {
         if (alive) setError(true);

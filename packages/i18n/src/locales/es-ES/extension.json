@@ -100,7 +100,7 @@
       "copyButton": "Copiar instrucciones de grabación",
       "copied": "Copiado",
       "hintDisconnected": "Disponible al conectar",
-      "promptTemplate": "Usa la CLI `bsk` de Janus para grabar las acciones del navegador que voy a realizar a continuación.\n\nPasos:\n1. Ejecuta: {{command}}\n2. Cuando confirmes que se ha iniciado, operaré yo mismo en la ventana abierta.\n3. Después de que haga clic en Finalizar, lee el paquete `./trace` generado (`trace.json` + `states/`) y resume lo que hice."
+      "promptTemplate": "Usa la CLI `bsk` de Janus (browser-skill) para grabar las acciones del navegador que voy a realizar a continuación.\n\nPasos:\n1. Ejecuta: {{command}}\n2. Cuando confirmes que se ha iniciado, operaré yo mismo en la ventana abierta.\n3. Después de que haga clic en Finalizar, lee el paquete `./trace` generado (`trace.json` + `states/`) y resume lo que hice."
     },
     "interaction": {
       "title": "Ajustes de automatización",
@@ -158,7 +158,7 @@
       "unavailableHint": "Conecta este perfil del navegador a bsk para copiar sus instrucciones.",
       "copyButton": "Copiar instrucciones",
       "copyFailed": "No se pudieron copiar las instrucciones. Inténtalo de nuevo.",
-      "promptTemplate": "Para esta tarea, usa Janus en el navegador {{name}} (ID de instancia: {{instanceId}}). Inicia cada nueva sesión de esta tarea con la interfaz correspondiente:\nCLI: {{command}}\nMCP: {{toolCall}}\nCon herramientas MCP, llama a la herramienta sin ejecutar el comando CLI por separado.\nSi esta instancia no está conectada, detente y pídeme que vuelva a conectar este perfil. No omitas --browser / browser ni cambies a otra instancia.",
+      "promptTemplate": "Para esta tarea, usa Janus (browser-skill / `bsk`) en el navegador {{name}} (ID de instancia: {{instanceId}}). Inicia cada nueva sesión de esta tarea con la interfaz correspondiente:\nCLI: {{command}}\nMCP: {{toolCall}}\nCon herramientas MCP, llama a la herramienta sin ejecutar el comando CLI por separado.\nSi esta instancia no está conectada, detente y pídeme que vuelva a conectar este perfil. No omitas --browser / browser ni cambies a otra instancia.",
       "title": "Navegador actual",
       "unnamed": "Navegador sin nombre"
     },
@@ -437,7 +437,7 @@
     "disconnected": "Conecta el navegador para iniciar la depuración.",
     "emptyTitle": "Empieza con una tarea de depuración",
     "emptyHelp": "Indica a tu agente el sitio web y el problema. Puede crear una tarea e iniciar la captura.",
-    "prompt": "Usa la depuración de sitios web de Janus. Inicia la captura antes de visitar la página y reproducir el problema. Registra las solicitudes, las respuestas, la consola y el contexto de la página; investiga a partir de esas evidencias. Detén la captura y exporta los resultados para que pueda revisarlos.",
+    "prompt": "Usa la depuración de sitios web de Janus (browser-skill / `bsk`). Inicia la captura antes de visitar la página y reproducir el problema. Registra las solicitudes, las respuestas, la consola y el contexto de la página; investiga a partir de esas evidencias. Detén la captura y exporta los resultados para que pueda revisarlos.",
     "copyPrompt": "Copiar instrucciones para el agente",
     "copied": "Copiado",
     "copyFailed": "No se pudo copiar. Inténtalo de nuevo.",

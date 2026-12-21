@@ -41,12 +41,10 @@ jobs:
           fi
 
   release-protocol:
-    name: Signing protocols and release manifest
+    name: Release manifest and x86-64 baseline
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: python3 scripts/windows-release.test.py
-      - run: python3 scripts/macos-release.test.py
       - run: python3 scripts/check-x86-64-baseline.test.py
       - run: python3 evals/browser/skills/browserskill-release-test/scripts/test_release_audit.py
       - run: node --test scripts/render-version-json.test.mjs

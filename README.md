@@ -7,7 +7,7 @@
 > - **The extension's Remote mode only accepts this machine** (`127.0.0.1`, `localhost`, `::1`).
 > - **Tab-borrow approval needs a real click.** Page scripts cannot approve it.
 >
-> The store links and install script below install **upstream** BrowserSkill, not Janus. Janus currently has no prebuilt releases; build the CLI (`cargo build --release -p bsk --locked`) and the extension (`pnpm install --frozen-lockfile --ignore-scripts && pnpm ext:build`, then **Load unpacked** `apps/extension/dist/chrome-mv3`). Report Janus-specific issues here; report upstream bugs to Tencent/BrowserSkill.
+> The store links and install script below install **upstream** BrowserSkill, not Janus. Janus currently has no prebuilt releases; build the CLI (`cargo build --release -p bsk --locked`) and the extension (`pnpm install --frozen-lockfile --ignore-scripts && pnpm ext:build`, then **Load unpacked** `apps/extension/dist/chrome-mv3`). Issues are disabled on this fork. Bugs in upstream behaviour belong with [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill/issues); please don't report Janus-specific changes there.
 
 # BrowserSkill
 
@@ -140,7 +140,7 @@ If an already-running agent cannot find `bsk`, restart it to pick up the new PAT
 
 #### 2. Connect the extension
 
-Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/hhcmgoofomhgciiibhipgmgkgnoenaoi), [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/browserskill/emacgiaaaiojkkpkddmmdfhmokgmnikg), or the Firefox MV3 package on [GitHub Releases](https://github.com/Tencent/BrowserSkill/releases) (see [Firefox guide](docs/firefox.md)), enable the connection and start using it. In Janus, local pairing is required: an unpaired connection is refused until you pair (upstream makes it optional). To verify the connection, run `bsk daemon pair` and paste its link into **Connection settings → Pairing link**. Pairing is remembered across restarts and upgrades; a paired connection never automatically skips verification after a failure. See [local pairing](docs/local-pairing.md).
+**Janus:** load the extension unpacked from your own build (`apps/extension/dist/chrome-mv3`, see the notice at the top), enable the connection, then pair it. The Janus daemon and extension refuse unpaired connections. The [Chrome Web Store](https://chromewebstore.google.com/detail/hhcmgoofomhgciiibhipgmgkgnoenaoi), [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/browserskill/emacgiaaaiojkkpkddmmdfhmokgmnikg) and [GitHub Releases](https://github.com/Tencent/BrowserSkill/releases) builds are **upstream BrowserSkill, not Janus**; they lack the Janus changes. To pair, run `bsk daemon pair` and paste its link into **Connection settings → Pairing link**. Pairing is remembered across restarts and upgrades; a paired connection never automatically skips verification after a failure. See [local pairing](docs/local-pairing.md).
 
 #### 3. Install the skill for your agent
 

@@ -100,7 +100,7 @@
       "copyButton": "Copiar instruções de gravação",
       "copied": "Copiado",
       "hintDisconnected": "Disponível após conectar",
-      "promptTemplate": "Use a CLI `bsk` do Janus para gravar as ações do navegador que estou prestes a demonstrar.\n\nEtapas:\n1. Execute: {{command}}\n2. Assim que você confirmar que foi iniciado, eu mesmo vou operar na janela aberta.\n3. Depois que eu clicar em Concluir, leia o pacote `./trace` gerado (`trace.json` + `states/`) e resuma o que eu fiz."
+      "promptTemplate": "Use a CLI `bsk` do Janus (browser-skill) para gravar as ações do navegador que estou prestes a demonstrar.\n\nEtapas:\n1. Execute: {{command}}\n2. Assim que você confirmar que foi iniciado, eu mesmo vou operar na janela aberta.\n3. Depois que eu clicar em Concluir, leia o pacote `./trace` gerado (`trace.json` + `states/`) e resuma o que eu fiz."
     },
     "interaction": {
       "title": "Configurações de automação",
@@ -158,7 +158,7 @@
       "unavailableHint": "Conecte este perfil do navegador ao bsk para copiar as instruções.",
       "copyButton": "Copiar instruções",
       "copyFailed": "Não foi possível copiar as instruções. Tente novamente.",
-      "promptTemplate": "Para esta tarefa, use o Janus no navegador {{name}} (ID da instância: {{instanceId}}). Inicie cada nova sessão desta tarefa com a interface apropriada:\nCLI: {{command}}\nMCP: {{toolCall}}\nCom ferramentas MCP, chame a ferramenta sem executar o comando CLI separadamente.\nSe esta instância não estiver conectada, pare e peça que eu reconecte este perfil. Não omita --browser / browser nem mude para outra instância.",
+      "promptTemplate": "Para esta tarefa, use o Janus (browser-skill / `bsk`) no navegador {{name}} (ID da instância: {{instanceId}}). Inicie cada nova sessão desta tarefa com a interface apropriada:\nCLI: {{command}}\nMCP: {{toolCall}}\nCom ferramentas MCP, chame a ferramenta sem executar o comando CLI separadamente.\nSe esta instância não estiver conectada, pare e peça que eu reconecte este perfil. Não omita --browser / browser nem mude para outra instância.",
       "title": "Navegador atual",
       "unnamed": "Navegador sem nome"
     },
@@ -437,7 +437,7 @@
     "disconnected": "Conecte o navegador para iniciar a depuração.",
     "emptyTitle": "Comece com uma tarefa de depuração",
     "emptyHelp": "Informe ao agente o site e o problema. Ele pode criar uma tarefa e iniciar a captura.",
-    "prompt": "Use a depuração de sites do Janus. Inicie a captura antes de abrir a página e reproduzir o problema. Registre requisições, respostas, console e contexto da página; investigue com base nas evidências. Encerre a captura e exporte os resultados para que eu possa revisá-los.",
+    "prompt": "Use a depuração de sites do Janus (browser-skill / `bsk`). Inicie a captura antes de abrir a página e reproduzir o problema. Registre requisições, respostas, console e contexto da página; investigue com base nas evidências. Encerre a captura e exporte os resultados para que eu possa revisá-los.",
     "copyPrompt": "Copiar instruções para o agente",
     "copied": "Copiado",
     "copyFailed": "Não foi possível copiar. Tente novamente.",

@@ -719,7 +719,7 @@ fn protocol_mismatch_hint(
             }
         }
         Some(std::cmp::Ordering::Less) => {
-            "the browser extension is older than bsk; update the BrowserSkill extension in your browser (or reload it if unpacked)".to_string()
+            "the browser extension is older than bsk; update the Janus extension in your browser (or reload it if unpacked)".to_string()
         }
         _ => {
             "update both bsk (`bsk update -y`) and the browser extension to matching releases, then restart the daemon".to_string()
@@ -1519,7 +1519,7 @@ mod m2_tests {
         assert_eq!(older_ext.status, CheckStatus::Fail);
         let older_hint = older_ext.hint.expect("older extension hint");
         assert!(
-            older_hint.contains("update the BrowserSkill extension"),
+            older_hint.contains("update the Janus extension"),
             "{older_hint}"
         );
     }

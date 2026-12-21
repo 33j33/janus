@@ -20,8 +20,12 @@ curl -fsSL https://raw.githubusercontent.com/33j33/janus/main/install-janus.sh |
 
 The script downloads `janus-bsk-<version>-macos-arm64.tar.gz` from the latest release, refuses to
 install unless it matches the release's `SHA256SUMS`, and installs `bsk` into `~/.local/bin`
-(`BSK_INSTALL_DIR` changes this). It does not edit your shell profile; add `~/.local/bin` to `PATH`
-if needed. Pin a version with `JANUS_VERSION=janus-v0.7.0-j1`.
+(set `BSK_INSTALL_DIR` to change this). It does not edit your shell profile; add `~/.local/bin` to
+`PATH` if needed. Settings must be given to `sh`, not `curl`, for example to pin a version:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/33j33/janus/main/install-janus.sh | JANUS_VERSION=janus-v0.7.0-j1 sh
+```
 
 Manual alternative: download the tarball and `SHA256SUMS` from the release page, then run
 `shasum -a 256 -c SHA256SUMS --ignore-missing` and extract. A tarball downloaded **in a browser**

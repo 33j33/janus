@@ -43,8 +43,13 @@ cargo_version="$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/
 ext_version="$(node -p 'require("./apps/extension/package.json").version')"
 [[ "$upstream" == "$cargo_version" && "$upstream" == "$ext_version" ]] \
   || die "tag base version $upstream != Cargo $cargo_version / extension $ext_version"
-if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
-  die "release $tag already exists in $REPO"
+if [[ "$publish" == "--publish" ]]; then
+  gh auth status >/dev/null 2>&1 || die "gh is not installed or not logged in"
+  if err="$(gh release view "$tag" --repo "$REPO" 2>&1 >/dev/null)"; then
+    die "release $tag already exists in $REPO"
+  elif [[ "$err" != *"release not found"* ]]; then
+    die "gh release view failed: $err"
+  fi
 fi
 
 commit="$(git rev-parse HEAD)"

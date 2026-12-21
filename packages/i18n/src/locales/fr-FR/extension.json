@@ -165,7 +165,7 @@
     "daemonUpgrade": {
       "title": "Mettez à jour le service de navigateur bsk",
       "description": "Le service bsk (daemon) en cours d’exécution est trop ancien. Les tâches de navigateur nécessitent sa mise à jour.",
-      "runCommand": "Ouvrez un terminal sur l’ordinateur qui exécute ce service et lancez :",
+      "runCommand": "Dans votre copie vérifiée de janus, sur l’ordinateur qui exécute ce service, recompilez bsk, installez-le, puis redémarrez le service :",
       "restart": "Si cet avis persiste après la mise à jour, redémarrez le service depuis le terminal ou l’application hôte qui l’a lancé.",
       "copyButton": "Copier la commande",
       "copyFailed": "Échec de la copie. Copiez manuellement la commande ci-dessus.",
@@ -209,7 +209,7 @@
         "replace_mismatch": "Ce navigateur est {{instance}} ; la cible est {{browser}}. Aucune modification. Pour un nouveau profil, utilisez bsk daemon pair ; révoquez un appareil inutilisé avec bsk daemon revoke {{browser}}.",
         "skip": "La vérification locale est ignorée. Un programme local pourrait se faire passer pour bsk et contrôler ce navigateur.",
         "server_unverified": "Échec de la vérification. Un autre programme utilise peut-être le port ou l’association a été réinitialisée. Vérifiez avec bsk doctor.",
-        "daemon_too_old": "bsk est trop ancien pour une connexion sécurisée. Exécutez cargo build --release -p bsk --locked et réessayez.",
+        "daemon_too_old": "bsk est trop ancien pour une connexion sécurisée. Recompilez-le depuis votre copie de janus (cargo build --release -p bsk --locked), installez-le, puis réessayez.",
         "busy": "Une autre connexion vérifie cet appareil. Réessayez dans un instant."
       }
     }

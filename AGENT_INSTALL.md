@@ -10,12 +10,7 @@ over working IPC. Never use `sudo`; the user installs the browser extension.
 ## Choose the connection mode first
 
 - **Agent and browser on the same computer:** follow the local steps below.
-- **Remote, with a configured service or pairing link:** follow
-  [pairing and first-use verification](docs/remote-extension-connection.md#pair-and-verify).
-  The browser computer needs only the extension; CLI and harness setup belongs on the Agent server.
-- **Remote, with a server still to configure:** use Steps 1–2 on the Agent server,
-  then follow [server setup](docs/remote-extension-connection.md#standalone-server)
-  before checking the connection. Report missing server access or TLS prerequisites.
+- **Remote (agent on a server, browser elsewhere):** not supported directly in Janus. Janus's extension only accepts connections to this machine (`127.0.0.1`, `localhost`, `::1`), so a browser on another computer cannot pair with a server over WSS. Run the agent and browser on the same computer, or forward the server's bsk listener to the browser computer's loopback (for example SSH local port forwarding) so the extension connects to `127.0.0.1`.
 
 ## 1. Install the CLI
 
@@ -37,11 +32,10 @@ A running agent may retain its old PATH; use the absolute path
 
 ## 2. Install for the intended agent harness
 
-- **DeepSeek Harness (`dsh`):** install the [DSH plugin](README.md#deepseek-harness-plugin)
-  into the user's profile (`dsh plugin --profile web add @wxg-prc-cpg/browser-skill-dsh-plugin`,
-  replacing `web` with their profile name), or install the skill directly via
-  `bsk install-skill --harness dsh --json`. The plugin already bundles `browser-skill`
-  and heals `~/.local/bin` on `PATH`, so skip `bsk install-skill` when the plugin is added.
+- **DeepSeek Harness (`dsh`):** install the skill directly with
+  `bsk install-skill --harness dsh --json`. Do not add the upstream npm DSH plugin
+  (`@wxg-prc-cpg/browser-skill-dsh-plugin`): it can run Tencent's installer and
+  replace the Janus `bsk`.
 - **Supported harnesses:** inspect the available IDs and paths:
 
   ```sh

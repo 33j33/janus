@@ -169,7 +169,11 @@ describe("App", () => {
     const { container } = render(<App />);
     const title = screen.getByRole("heading", { name: "需要升级 bsk 浏览器服务" });
     expect(title.closest('[data-slot="popup-daemon-upgrade"]')?.getAttribute("role")).toBe("alert");
-    expect(screen.getByText("请在运行该服务的电脑上打开终端，执行：")).toBeTruthy();
+    expect(
+      screen.getByText(
+        "请在运行该服务的电脑上，于已审查的 janus 代码目录中重新构建 bsk，安装后重启服务：",
+      ),
+    ).toBeTruthy();
     expect(screen.getByText(/若已更新仍出现此提示/)).toBeTruthy();
     expect(screen.queryByText("无法连接，请确认 daemon 已启动且端口一致。")).toBeNull();
     expect(screen.getByTitle("bsk 版本").textContent).toBe("CLI —");

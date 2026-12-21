@@ -219,6 +219,9 @@ If the window is absent from the list, confirm you're using the `BSK_HOME` from 
 
 ## DeepSeek Harness plugin
 
+> [!WARNING]
+> **Janus:** don't use this npm plugin. It is upstream's package and can run Tencent's installer, replacing the Janus `bsk`. Install the skill with `bsk install-skill --harness dsh` instead.
+
 The lightweight [DSH plugin](packages/dsh-plugin-browserskill/README.md) (`@wxg-prc-cpg/browser-skill-dsh-plugin`) packages the canonical `browser-skill` CLI skill for DeepSeek Harness profiles, automatically adds `~/.local/bin` (or a configured `bskPath`) to the host `PATH`, and bundles an on-demand `bsk` CLI + extension setup flow when `bsk` is not yet installed. Under the hood, it shares the exact same `bsk` CLI, daemon (`DSH_SESSION_ID` implicit scoping), and Agent Window runtime as every other agent.
 
 ```sh
@@ -280,6 +283,9 @@ borrow tabs, and all incognito windows in a profile share login state with each 
 [Incognito guide](docs/browser-profiles.md#incognito-agent-windows)
 
 ### Run the agent on a server
+
+> [!NOTE]
+> **Janus:** the extension only accepts connections to this machine (`127.0.0.1`, `localhost`, `::1`), so a browser on another computer cannot pair with a server over WSS. Run the agent and browser on the same computer, or forward the server's bsk listener to the browser computer's loopback (for example SSH local port forwarding) so the extension connects to `127.0.0.1`.
 
 Keep the browser and its logins on your computer while the agent, CLI, and daemon run on a server. Pair the extension with that server over authenticated WSS; the browser initiates the connection, so your computer needs no inbound port.
 

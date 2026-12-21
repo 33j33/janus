@@ -165,7 +165,7 @@
     "daemonUpgrade": {
       "title": "bsk-Browserdienst aktualisieren",
       "description": "Der laufende bsk-Dienst (Daemon) ist zu alt. Browseraufgaben können erst nach seiner Aktualisierung ausgeführt werden.",
-      "runCommand": "Öffnen Sie auf dem Computer, auf dem der Dienst läuft, ein Terminal und führen Sie Folgendes aus:",
+      "runCommand": "Erstellen Sie bsk in Ihrem geprüften janus-Checkout auf dem Computer, auf dem der Dienst läuft, neu, installieren Sie es und starten Sie den Dienst dann neu:",
       "restart": "Falls dieser Hinweis nach der Aktualisierung weiterhin erscheint, starten Sie den Dienst über das Terminal oder die Host-Anwendung neu, die ihn gestartet hat.",
       "copyButton": "Befehl kopieren",
       "copyFailed": "Kopieren fehlgeschlagen. Kopieren Sie den obigen Befehl manuell.",
@@ -209,7 +209,7 @@
         "replace_mismatch": "Dieser Browser ist {{instance}}; das Ziel ist {{browser}}. Keine Änderungen. Für ein neues Profil bsk daemon pair verwenden; ungenutzte Geräte mit bsk daemon revoke {{browser}} widerrufen.",
         "skip": "Lokale Verifizierung wird übersprungen. Lokale Programme könnten sich als bsk ausgeben und diesen Browser steuern.",
         "server_unverified": "Verifizierung fehlgeschlagen. Ein anderes Programm könnte den Port belegen oder die Kopplung wurde zurückgesetzt. Mit bsk doctor prüfen.",
-        "daemon_too_old": "bsk ist für eine sichere Verbindung zu alt. Führen Sie cargo build --release -p bsk --locked aus und versuchen Sie es erneut.",
+        "daemon_too_old": "bsk ist für eine sichere Verbindung zu alt. Erstellen Sie es in Ihrem janus-Checkout neu (cargo build --release -p bsk --locked), installieren Sie es und versuchen Sie es erneut.",
         "busy": "Eine andere Verbindung verifiziert dieses Gerät. Bitte kurz warten."
       }
     }

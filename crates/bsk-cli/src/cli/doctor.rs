@@ -711,16 +711,16 @@ fn protocol_mismatch_hint(
     ) {
         Some(std::cmp::Ordering::Greater) => {
             if host_managed {
-                "the browser extension is newer than bsk; rebuild bsk from the same reviewed janus checkout (`cargo build --release -p bsk --locked`), then restart the daemon in its host app or terminal".to_string()
+                "the browser extension is newer than bsk; rebuild bsk from the same reviewed janus checkout (`cargo build --release -p bsk --locked`), install it over your current bsk (e.g. `install -m 0755 target/release/bsk ~/.local/bin/bsk`), then restart the daemon in its host app or terminal".to_string()
             } else {
-                "the browser extension is newer than bsk; rebuild bsk from the same reviewed janus checkout (`cargo build --release -p bsk --locked`) and restart the daemon (`bsk daemon restart`)".to_string()
+                "the browser extension is newer than bsk; rebuild bsk from the same reviewed janus checkout (`cargo build --release -p bsk --locked`), install it over your current bsk (e.g. `install -m 0755 target/release/bsk ~/.local/bin/bsk`), and restart the daemon (`bsk daemon restart`)".to_string()
             }
         }
         Some(std::cmp::Ordering::Less) => {
             "the browser extension is older than bsk; rebuild the Janus extension from the same reviewed janus checkout (`pnpm ext:build`) and reload it in chrome://extensions".to_string()
         }
         _ => {
-            "rebuild bsk and the Janus extension from the same reviewed janus checkout, reload the extension, then restart the daemon".to_string()
+            "rebuild bsk and the Janus extension from the same reviewed janus checkout, install the new bsk over your current one, reload the extension, then restart the daemon".to_string()
         }
     }
 }

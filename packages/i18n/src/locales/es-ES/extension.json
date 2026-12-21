@@ -165,7 +165,7 @@
     "daemonUpgrade": {
       "title": "Actualiza el servicio de navegador bsk",
       "description": "El servicio bsk (daemon) en ejecución es demasiado antiguo. Las tareas del navegador requieren que se actualice.",
-      "runCommand": "Abre una terminal en el equipo que ejecuta este servicio y ejecuta:",
+      "runCommand": "En tu copia revisada de janus, en el equipo que ejecuta este servicio, recompila bsk, instálalo y reinicia el servicio:",
       "restart": "Si este aviso sigue apareciendo tras actualizar, reinicia el servicio desde la terminal o la aplicación anfitriona que lo inició.",
       "copyButton": "Copiar comando",
       "copyFailed": "No se pudo copiar. Copia manualmente el comando de arriba.",
@@ -209,7 +209,7 @@
         "replace_mismatch": "Este navegador es {{instance}}; el destino es {{browser}}. No se realizaron cambios. Usa bsk daemon pair para un perfil nuevo y bsk daemon revoke {{browser}} para revocar un dispositivo sin uso.",
         "skip": "Se ha omitido la verificación local. Cualquier programa local podría suplantar a bsk y controlar este navegador.",
         "server_unverified": "El servicio no superó la verificación. Otro programa podría estar usando el puerto o se restableció la vinculación. Compruébalo con bsk doctor.",
-        "daemon_too_old": "bsk es demasiado antiguo para una conexión segura. Ejecuta cargo build --release -p bsk --locked y reintenta.",
+        "daemon_too_old": "bsk es demasiado antiguo para una conexión segura. Recompílalo desde tu copia de janus (cargo build --release -p bsk --locked), instálalo y reintenta.",
         "busy": "Otra conexión está verificando este dispositivo. Reintenta en un momento."
       }
     }

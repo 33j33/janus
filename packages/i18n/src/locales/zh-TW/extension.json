@@ -165,7 +165,7 @@
     "daemonUpgrade": {
       "title": "需要升級 bsk 瀏覽器服務",
       "description": "正在執行的 bsk 服務（daemon）版本過舊，暫時無法執行瀏覽器任務。",
-      "runCommand": "請在執行該服務的電腦上開啟終端機，執行：",
+      "runCommand": "請在執行該服務的電腦上，於已審查的 janus 程式碼目錄中重新建置 bsk，安裝後重新啟動服務：",
       "restart": "若已更新仍出現此提示，請透過啟動該服務的終端機或宿主應用程式重新啟動服務。",
       "copyButton": "複製指令",
       "copyFailed": "複製失敗，請手動複製上方指令。",
@@ -209,7 +209,7 @@
         "replace_mismatch": "目前瀏覽器是 {{instance}}，取代目標是 {{browser}}，未做任何變更。新設定檔請用 bsk daemon pair；不用的裝置可用 bsk daemon revoke {{browser}} 撤銷。",
         "skip": "已略過本機驗證：本機任何程式都可能冒充 bsk 控制此瀏覽器。",
         "server_unverified": "服務未通過驗證。可能是其他程式占用連接埠，或 bsk 配對已重設。請執行 bsk doctor 檢查。",
-        "daemon_too_old": "本機 bsk 版本過舊，不支援安全連線。請執行 cargo build --release -p bsk --locked 後重試。",
+        "daemon_too_old": "本機 bsk 版本過舊，不支援安全連線。請在 janus 程式碼目錄中重新建置（cargo build --release -p bsk --locked）並安裝後重試。",
         "busy": "另一條連線正在驗證此裝置，請稍後重試。"
       }
     }

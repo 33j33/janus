@@ -4,6 +4,8 @@ import { RiAlertLine, RiCheckLine, RiFileCopyLine } from "@remixicon/react";
 import { useEffect, useRef, useState } from "react";
 import type { SnapshotInfo } from "@/lib/connection-controller";
 
+const JANUS_REBUILD_COMMAND = "cargo build --release -p bsk --locked";
+
 export function DaemonUpgradeNotice({
   upgrade,
   error,
@@ -31,7 +33,8 @@ export function DaemonUpgradeNotice({
     const currentAttempt = ++attempt.current;
     setFeedback(null);
     try {
-      await navigator.clipboard.writeText("bsk update");
+      // janus: `bsk update` is disabled; upgrading means rebuilding from a reviewed checkout.
+      await navigator.clipboard.writeText(JANUS_REBUILD_COMMAND);
       if (currentAttempt === attempt.current) setFeedback("copied");
     } catch {
       if (currentAttempt === attempt.current) setFeedback("failed");
@@ -63,7 +66,7 @@ export function DaemonUpgradeNotice({
       )}
       <p className="text-xs leading-snug">{t("popup.daemonUpgrade.runCommand")}</p>
       <div className="flex items-center justify-between gap-2 rounded-md border border-border/80 bg-background/80 py-1 pl-2.5 pr-1">
-        <code className="shrink-0 font-mono text-xs">bsk update</code>
+        <code className="min-w-0 break-all font-mono text-xs">{JANUS_REBUILD_COMMAND}</code>
         <Button
           type="button"
           variant="secondary"

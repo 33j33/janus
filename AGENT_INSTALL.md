@@ -19,28 +19,20 @@ over working IPC. Never use `sudo`; the user installs the browser extension.
 
 ## 1. Install the CLI
 
-For an existing installation, check `bsk --version` and follow the
-[upgrade instructions](README.md#updating) if an update is needed. For a new install:
-
-**macOS / Linux:**
+Janus has no prebuilt releases and no install script yet. Do not use Tencent's
+`install.sh` / `install.ps1`: they install upstream BrowserSkill, not Janus. Build
+the CLI from the user's reviewed janus checkout (Rust toolchain required):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Tencent/BrowserSkill/main/install.sh | sh
+cargo build --release -p bsk --locked
+install -m 0755 target/release/bsk "${BSK_INSTALL_DIR:-$HOME/.local/bin}/bsk"
 export PATH="${BSK_INSTALL_DIR:-$HOME/.local/bin}:$PATH"
 bsk --version
 ```
 
-**Windows (PowerShell):**
-
-```powershell
-irm https://raw.githubusercontent.com/Tencent/BrowserSkill/main/install.ps1 | iex
-bsk --version
-```
-
-The Unix installer cannot update its parent shell's PATH. Repeat the export in
-later shell tool calls if needed, or use the installed binary's absolute path
-(`~/.local/bin/bsk` by default; `~/.local/bin/bsk.exe` on Windows). A running agent
-may retain its old PATH even after a new terminal picks up the installation.
+Janus disables `bsk update`; to upgrade, rebuild from a newly reviewed checkout.
+A running agent may retain its old PATH; use the absolute path
+(`~/.local/bin/bsk` by default) if needed.
 
 ## 2. Install for the intended agent harness
 
@@ -110,17 +102,14 @@ go to Step 4.
 
 If the intended browser is already connected, continue to Step 5.
 
-If the extension is not installed, give the user the page matching their browser —
-[Chrome Web Store](https://chromewebstore.google.com/detail/hhcmgoofomhgciiibhipgmgkgnoenaoi)
-for Chrome and other Chromium browsers,
-[Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/browserskill/emacgiaaaiojkkpkddmmdfhmokgmnikg)
-for Microsoft Edge, or [GitHub Releases](https://github.com/Tencent/BrowserSkill/releases) / [docs/firefox.md](docs/firefox.md)
-for Firefox 153+ — and ask them to install it on the computer with that browser.
+If the Janus extension is not installed, it must be built from the user's reviewed
+janus checkout (`pnpm install --frozen-lockfile --ignore-scripts && pnpm ext:build`)
+and loaded with **Load unpacked** (`apps/extension/dist/chrome-mv3`) in
+`chrome://extensions`. Do not send the user to the Chrome Web Store, Edge Add-ons
+or Tencent's GitHub Releases: those install upstream BrowserSkill, not Janus.
 
-- **Local:** enable the connection and continue when connected. Pairing is optional;
-  an unpaired warning does not block installation or browser use. Do not make the
-  user pair or update the other component just to complete setup. Explain the
-  warning and offer pairing when the user wants connection identity verification.
+- **Local:** enable the connection, then pair it: Janus requires local pairing and
+  refuses unpaired connections.
   Run `bsk daemon pair` with the intended daemon's `BSK_HOME` and ask the user to
   paste its private link into **Connection settings → Pairing link**. The command
   reuses or starts the daemon; with `BSK_AUTO_START=0`, the host must start it first.

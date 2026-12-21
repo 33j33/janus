@@ -209,7 +209,7 @@
         "replace_mismatch": "目前瀏覽器是 {{instance}}，取代目標是 {{browser}}，未做任何變更。新設定檔請用 bsk daemon pair；不用的裝置可用 bsk daemon revoke {{browser}} 撤銷。",
         "skip": "已略過本機驗證：本機任何程式都可能冒充 bsk 控制此瀏覽器。",
         "server_unverified": "服務未通過驗證。可能是其他程式占用連接埠，或 bsk 配對已重設。請執行 bsk doctor 檢查。",
-        "daemon_too_old": "本機 bsk 版本過舊，不支援安全連線。請執行 bsk update 後重試。",
+        "daemon_too_old": "本機 bsk 版本過舊，不支援安全連線。請執行 cargo build --release -p bsk --locked 後重試。",
         "busy": "另一條連線正在驗證此裝置，請稍後重試。"
       }
     }

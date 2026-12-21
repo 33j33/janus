@@ -209,7 +209,7 @@
         "replace_mismatch": "Este navegador é {{instance}}; o destino é {{browser}}. Nada foi alterado. Use bsk daemon pair para um novo perfil e bsk daemon revoke {{browser}} para revogar um dispositivo sem uso.",
         "skip": "A verificação local foi ignorada. Qualquer programa local pode se passar pelo bsk e controlar este navegador.",
         "server_unverified": "Falha na verificação do serviço. Outro programa pode estar usando a porta ou o pareamento foi redefinido. Verifique com bsk doctor.",
-        "daemon_too_old": "O bsk é antigo demais para uma conexão segura. Execute bsk update e tente novamente.",
+        "daemon_too_old": "O bsk é antigo demais para uma conexão segura. Execute cargo build --release -p bsk --locked e tente novamente.",
         "busy": "Outra conexão está verificando este dispositivo. Tente novamente em instantes."
       }
     }

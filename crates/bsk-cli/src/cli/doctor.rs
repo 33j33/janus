@@ -22,15 +22,13 @@ use crate::daemon::probe::{self, Probe};
 use crate::daemon::start_error::{DaemonStartFailure, recovery_hint};
 use crate::daemon::state::PROTOCOL_VERSION;
 
-/// Chrome Web Store listing for the browser-skill extension.
-const EXTENSION_STORE_URL: &str =
-    "https://chromewebstore.google.com/detail/hhcmgoofomhgciiibhipgmgkgnoenaoi";
+/// janus: install guide for the Janus extension. Upstream pointed at Tencent's
+/// Chrome Web Store / Edge listings, which install upstream BrowserSkill (not
+/// Janus) and keep it auto-updated from Tencent's listing.
+const JANUS_INSTALL_URL: &str = "https://github.com/33j33/janus#readme";
 
-/// Edge Add-ons listing for the browser-skill extension.
-const EXTENSION_STORE_URL_EDGE: &str = "https://microsoftedge.microsoft.com/addons/detail/browserskill/emacgiaaaiojkkpkddmmdfhmokgmnikg";
-
-/// Store listings highlighted in repair hints, in the order they appear.
-const EXTENSION_STORE_URLS: [&str; 2] = [EXTENSION_STORE_URL, EXTENSION_STORE_URL_EDGE];
+/// URLs highlighted in repair hints, in the order they appear.
+const HINT_URLS: [&str; 1] = [JANUS_INSTALL_URL];
 
 /// A warning needs attention but does not fail the overall health check.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
@@ -713,16 +711,16 @@ fn protocol_mismatch_hint(
     ) {
         Some(std::cmp::Ordering::Greater) => {
             if host_managed {
-                "the browser extension is newer than bsk; run `bsk update -y`, then restart the daemon in its host app or terminal".to_string()
+                "the browser extension is newer than bsk; rebuild bsk from the same reviewed janus checkout (`cargo build --release -p bsk --locked`), then restart the daemon in its host app or terminal".to_string()
             } else {
-                "the browser extension is newer than bsk; run `bsk update -y` and restart the daemon (`bsk daemon restart`)".to_string()
+                "the browser extension is newer than bsk; rebuild bsk from the same reviewed janus checkout (`cargo build --release -p bsk --locked`) and restart the daemon (`bsk daemon restart`)".to_string()
             }
         }
         Some(std::cmp::Ordering::Less) => {
-            "the browser extension is older than bsk; update the Janus extension in your browser (or reload it if unpacked)".to_string()
+            "the browser extension is older than bsk; rebuild the Janus extension from the same reviewed janus checkout (`pnpm ext:build`) and reload it in chrome://extensions".to_string()
         }
         _ => {
-            "update both bsk (`bsk update -y`) and the browser extension to matching releases, then restart the daemon".to_string()
+            "rebuild bsk and the Janus extension from the same reviewed janus checkout, reload the extension, then restart the daemon".to_string()
         }
     }
 }
@@ -787,8 +785,10 @@ fn check_extension_connected(status: Option<&StatusResult>, host_managed: bool) 
             name,
             "0 browsers connected",
             format!(
-                "if the extension is not installed, install it from {EXTENSION_STORE_URL} (Chrome) \
-                 or {EXTENSION_STORE_URL_EDGE} (Edge); \
+                "if the Janus extension is not installed, build it from your reviewed janus \
+                 checkout (`pnpm ext:build`), load `apps/extension/dist/chrome-mv3` with \
+                 Load unpacked in chrome://extensions and pair it with `bsk daemon pair` \
+                 (see {JANUS_INSTALL_URL}); \
                  if it is already installed, it is not connected to this daemon — keep a window \
                  of that browser open with the extension enabled in the profile you are using \
                  (the extension is per-profile), point the extension at this daemon's \
@@ -802,7 +802,7 @@ fn check_extension_connected(status: Option<&StatusResult>, host_managed: bool) 
 /// text is preserved in `--json` and in stored [`CheckResult::hint`].
 fn style_hint(hint: &str) -> String {
     let mut styled = hint.to_string();
-    for url in EXTENSION_STORE_URLS {
+    for url in HINT_URLS {
         if !styled.contains(url) {
             continue;
         }
@@ -1251,7 +1251,7 @@ mod m2_tests {
     }
 
     #[test]
-    fn extension_check_includes_store_url_when_no_browser_connected() {
+    fn extension_check_includes_janus_install_guide_when_no_browser_connected() {
         let status = fake_status(Vec::new(), Vec::new());
         let check = check_extension_connected(Some(&status), false);
         assert_eq!(check.status, CheckStatus::Fail);
@@ -1260,12 +1260,12 @@ mod m2_tests {
             .hint
             .expect("extension disconnected should include a hint");
         assert!(
-            hint.contains(EXTENSION_STORE_URL),
-            "hint should include Chrome Web Store URL: {hint}"
+            hint.contains(JANUS_INSTALL_URL),
+            "hint should include the Janus install guide: {hint}"
         );
         assert!(
-            hint.contains(EXTENSION_STORE_URL_EDGE),
-            "hint should include Edge Add-ons URL: {hint}"
+            hint.contains("Load unpacked") && !hint.contains("chromewebstore.google.com"),
+            "hint should point to the unpacked Janus build, not a store: {hint}"
         );
         // Issue #465 §5: the hint must not imply "not installed" is the
         // only possibility — an installed-but-disconnected extension is
@@ -1277,14 +1277,14 @@ mod m2_tests {
     }
 
     #[test]
-    fn style_hint_preserves_every_store_url() {
+    fn style_hint_preserves_every_hint_url() {
         let hint = check_extension_connected(Some(&fake_status(Vec::new(), Vec::new())), false)
             .hint
             .expect("extension disconnected should include a hint");
         let styled = style_hint(&hint);
         // Whether or not the terminal accepts colors, styling must never drop or
         // mangle a URL the user has to click.
-        for url in EXTENSION_STORE_URLS {
+        for url in HINT_URLS {
             assert!(
                 styled.contains(url),
                 "styled hint should still contain {url}: {styled}"
@@ -1494,12 +1494,12 @@ mod m2_tests {
         let hint = ext
             .hint
             .expect("protocol mismatch must provide upgrade hint");
-        assert!(hint.contains("bsk update -y"), "{hint}");
+        assert!(hint.contains("cargo build --release"), "{hint}");
         assert!(hint.contains("bsk daemon restart"), "{hint}");
 
         let ext_host = check_extension_connected(Some(&status), true);
         let host_hint = ext_host.hint.expect("host-managed mismatch hint");
-        assert!(host_hint.contains("bsk update -y"), "{host_hint}");
+        assert!(host_hint.contains("cargo build --release"), "{host_hint}");
         assert!(host_hint.contains("host app"), "{host_hint}");
 
         let proto = check_browsers_protocol_compatible(Some(&status), false);
@@ -1519,7 +1519,7 @@ mod m2_tests {
         assert_eq!(older_ext.status, CheckStatus::Fail);
         let older_hint = older_ext.hint.expect("older extension hint");
         assert!(
-            older_hint.contains("update the Janus extension"),
+            older_hint.contains("rebuild the Janus extension"),
             "{older_hint}"
         );
     }

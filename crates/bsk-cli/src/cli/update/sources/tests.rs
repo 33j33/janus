@@ -368,3 +368,19 @@ fn archives_without_checksums_are_never_downloaded() {
     );
     assert!(server.requests().is_empty());
 }
+
+// janus: the disabled-updates error gets a rebuild hint, not the generic daemon hint.
+#[test]
+fn disabled_updates_render_a_rebuild_hint_instead_of_the_daemon_hint() {
+    let cli_error = CliError::Local(anyhow::Error::from(UpdatesDisabled).context("update failed"));
+    let human = crate::cli::error::render_human_to_string(&cli_error, None);
+    assert!(
+        human.contains("built-in update sources are disabled"),
+        "{human}"
+    );
+    assert!(
+        human.contains(&format!("hint: {UPDATES_DISABLED_HINT}")),
+        "{human}"
+    );
+    assert!(!human.contains("is the daemon running?"), "{human}");
+}

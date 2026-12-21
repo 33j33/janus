@@ -14,9 +14,18 @@ over working IPC. Never use `sudo`; the user installs the browser extension.
 
 ## 1. Install the CLI
 
-Janus has no prebuilt releases and no install script yet. Do not use Tencent's
-`install.sh` / `install.ps1`: they install upstream BrowserSkill, not Janus. Build
-the CLI from the user's reviewed janus checkout (Rust toolchain required):
+Do not use Tencent's `install.sh` / `install.ps1`: they install upstream
+BrowserSkill, not Janus. On an Apple Silicon Mac, install the latest Janus release
+(the script verifies the release's SHA256SUMS and never edits shell profiles):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/33j33/janus/main/install-janus.sh | sh
+export PATH="${BSK_INSTALL_DIR:-$HOME/.local/bin}:$PATH"
+bsk --version
+```
+
+On other platforms, or to build from the user's reviewed janus checkout (Rust
+toolchain required):
 
 ```bash
 cargo build --release -p bsk --locked
@@ -30,7 +39,8 @@ On Windows (PowerShell), run the same `cargo build`, then copy `target\release\b
 `$HOME\.local\bin\bsk.exe` (create the folder if needed), add that folder to the user `PATH`,
 open a new terminal and run `bsk --version`.
 
-Janus disables `bsk update`; to upgrade, rebuild from a newly reviewed checkout.
+Janus disables `bsk update`; to upgrade, install a newer release or rebuild from a
+newly reviewed checkout, then run `bsk daemon restart`.
 A running agent may retain its old PATH; use the absolute path
 (`~/.local/bin/bsk` by default) if needed.
 
@@ -101,7 +111,11 @@ go to Step 4.
 
 If the intended browser is already connected, continue to Step 5.
 
-If the Janus extension is not installed, it must be built from the user's reviewed
+If the Janus extension is not installed, have the user download
+`janus-extension-<version>-chrome.zip` (or `-firefox.zip`) from the
+[Janus releases](https://github.com/33j33/janus/releases), unzip it into a folder they
+will keep, and load it with **Load unpacked** (see [docs/janus.md](docs/janus.md)).
+Alternatively build it from the user's reviewed
 janus checkout (`pnpm install --frozen-lockfile --ignore-scripts && pnpm ext:build`)
 and loaded with **Load unpacked** (`apps/extension/dist/chrome-mv3`) in
 `chrome://extensions`. Do not send the user to the Chrome Web Store, Edge Add-ons

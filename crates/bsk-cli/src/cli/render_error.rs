@@ -275,7 +275,7 @@ pub fn info_for(code: ErrorCode) -> RenderInfo {
                 "upgrade both bsk CLI and the browser-skill extension so both sides satisfy `min_compatible_protocol`",
             ),
             Some(
-                "ask the user to upgrade both bsk CLI/daemon and the BrowserSkill extension to protocol 2.0",
+                "ask the user to upgrade both bsk CLI/daemon and the Janus extension to protocol 2.0",
             ),
             5,
         ),
@@ -351,7 +351,7 @@ pub fn reason_info_for_error(
                 Some("daemon") => Some(
                     "upgrade the bsk CLI/daemon binary to protocol 2.0+ and restart the daemon",
                 ),
-                Some("extension") => Some("upgrade the BrowserSkill extension to protocol 2.0+"),
+                Some("extension") => Some("upgrade the Janus extension to protocol 2.0+"),
                 _ => Some(
                     "run `bsk status --json` and upgrade both CLI/daemon and extension to protocol 2.0+",
                 ),
@@ -361,7 +361,7 @@ pub fn reason_info_for_error(
                     Some("ask the user to upgrade bsk CLI/daemon to protocol 2.0+ and restart it")
                 }
                 Some("extension") => {
-                    Some("ask the user to upgrade the BrowserSkill extension to protocol 2.0+")
+                    Some("ask the user to upgrade the Janus extension to protocol 2.0+")
                 }
                 _ => Some(
                     "call bsk_session(action='browsers') and ask the user to upgrade both bsk CLI/daemon and extension to protocol 2.0+",
@@ -1123,10 +1123,10 @@ pub fn reason_info_for_error(
         (ErrorCode::Timeout | ErrorCode::CdpFailed, RpcErrorReason::SetFileInputFailed) => info(
             "the browser could not attach the staged file to the input",
             Some(
-                "check that BrowserSkill has Chrome's 'Allow access to file URLs' permission; otherwise use `bsk request-help`",
+                "check that the Janus extension has Chrome's 'Allow access to file URLs' permission; otherwise use `bsk request-help`",
             ),
             Some(
-                "check that BrowserSkill has Chrome's 'Allow access to file URLs' permission; otherwise call bsk_assist(action='request_help', prompt=...)",
+                "check that the Janus extension has Chrome's 'Allow access to file URLs' permission; otherwise call bsk_assist(action='request_help', prompt=...)",
             ),
             base.exit_code,
         ),

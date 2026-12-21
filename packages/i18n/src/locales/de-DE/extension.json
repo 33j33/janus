@@ -26,7 +26,7 @@
   "popup": {
     "interactionCompatibilityWarning": "Mit einem älteren Daemon verbunden (Protokoll v{{cliProtocol}}). Aktualisieren Sie CLI und Daemon, um die Automatisierungseinstellungen vollständig zu unterstützen.",
     "brandCategory": "Browser-Automatisierung",
-    "brandName": "BrowserSkill",
+    "brandName": "Janus",
     "stateLabel": {
       "disconnected": "Getrennt",
       "connecting": "Verbindung wird hergestellt…",
@@ -35,8 +35,8 @@
       "disabled": "Verbindung aus"
     },
     "stateDetail": {
-      "disconnected": "Öffnen Sie BrowserSkill, um eine Verbindung herzustellen.",
-      "connecting": "Verbindung zu BrowserSkill wird hergestellt…",
+      "disconnected": "Öffnen Sie Janus, um eine Verbindung herzustellen.",
+      "connecting": "Verbindung zu Janus wird hergestellt…",
       "connected": "Bereit für Automatisierungsaufgaben.",
       "version_skew": "Die Protokollversionen unterscheiden sich. Bitte aktualisieren."
     },
@@ -47,7 +47,7 @@
       "version_skew": "Update verfügbar",
       "disabled": "Aus"
     },
-    "connectionToggleTitle": "BrowserSkill-Verbindung",
+    "connectionToggleTitle": "Janus-Verbindung",
     "controlHintsToggleTitle": "Steuerungshinweise",
     "controlHintsToggleHint": "Zeigt die Statusanzeige und das orangefarbene Leuchten, während der Agent eine Seite steuert.",
     "controlHintsInfoLabel": "Über Steuerungshinweise",
@@ -83,7 +83,7 @@
       "title": "Browsername",
       "placeholder": "z. B. Arbeitsprofil",
       "save": "Speichern",
-      "hint": "Verwende einen eindeutigen Namen, um deinem Agenten diesen Browser anzugeben. Beim Speichern verbindet sich BrowserSkill kurz neu.",
+      "hint": "Verwende einen eindeutigen Namen, um deinem Agenten diesen Browser anzugeben. Beim Speichern verbindet sich Janus kurz neu.",
       "busyHint": "Warte, bis die laufenden Browser-Aufgaben beendet sind, bevor du diesen Namen änderst.",
       "instanceIdError": "Wähle einen Namen, der nicht wie eine achtstellige hexadezimale Instanz-ID aussieht.",
       "edit": "Browser umbenennen",
@@ -100,7 +100,7 @@
       "copyButton": "Aufzeichnungsanweisungen kopieren",
       "copied": "Kopiert",
       "hintDisconnected": "Verfügbar nach dem Verbinden",
-      "promptTemplate": "Verwende die `bsk`-CLI von BrowserSkill, um die Browseraktionen aufzuzeichnen, die ich gleich vorführe.\n\nSchritte:\n1. Führe aus: {{command}}\n2. Sobald du bestätigst, dass es gestartet ist, arbeite ich selbst im geöffneten Fenster.\n3. Nachdem ich auf Fertig geklickt habe, lies das geschriebene `./trace`-Paket (`trace.json` + `states/`) und fasse zusammen, was ich getan habe."
+      "promptTemplate": "Verwende die `bsk`-CLI von Janus (browser-skill), um die Browseraktionen aufzuzeichnen, die ich gleich vorführe.\n\nSchritte:\n1. Führe aus: {{command}}\n2. Sobald du bestätigst, dass es gestartet ist, arbeite ich selbst im geöffneten Fenster.\n3. Nachdem ich auf Fertig geklickt habe, lies das geschriebene `./trace`-Paket (`trace.json` + `states/`) und fasse zusammen, was ich getan habe."
     },
     "interaction": {
       "title": "Automatisierungseinstellungen",
@@ -125,13 +125,13 @@
     "remoteError": "Kopplung nicht abgeschlossen. Prüfen Sie die Serververbindung oder versuchen Sie einen neuen Kopplungslink.",
     "remoteNeedsAttention": "Erfordert Aufmerksamkeit",
     "remoteUnknown": "Verbindungseinstellungen nicht verfügbar",
-    "remoteStorageError": "Verbindungseinstellungen konnten nicht gelesen werden. BrowserSkill versucht es erneut. Sie können auch explizit den lokalen Daemon auswählen, um dies zu beheben.",
+    "remoteStorageError": "Verbindungseinstellungen konnten nicht gelesen werden. Janus versucht es erneut. Sie können auch explizit den lokalen Daemon auswählen, um dies zu beheben.",
     "remoteExpires": "Autorisierung läuft ab: {{date}}",
     "remoteRenewing": "Browser-Autorisierung wird erneuert…",
-    "remoteRenewalFailed": "Die Erneuerung konnte den Dienst nicht erreichen oder nicht erfolgreich abgeschlossen werden. BrowserSkill versucht es erneut; die aktuelle Autorisierung bleibt bis zum Ablauf nutzbar.",
+    "remoteRenewalFailed": "Die Erneuerung konnte den Dienst nicht erreichen oder nicht erfolgreich abgeschlossen werden. Janus versucht es erneut; die aktuelle Autorisierung bleibt bis zum Ablauf nutzbar.",
     "remoteRejected": "Der Server hat die Autorisierung abgelehnt. Prüfen Sie den Server oder verwenden Sie einen neuen Kopplungslink.",
     "remoteExpired": "Die Autorisierung ist abgelaufen. Verwenden Sie einen neuen Kopplungslink, um sich erneut zu verbinden.",
-    "remoteUnconfirmed": "Die zuletzt bestätigte Autorisierung ist abgelaufen, eine Erneuerung könnte jedoch erfolgreich gewesen sein. BrowserSkill wiederholt die ausstehende Erneuerung; prüfen Sie den Server, falls dies weiterhin auftritt.",
+    "remoteUnconfirmed": "Die zuletzt bestätigte Autorisierung ist abgelaufen, eine Erneuerung könnte jedoch erfolgreich gewesen sein. Janus wiederholt die ausstehende Erneuerung; prüfen Sie den Server, falls dies weiterhin auftritt.",
     "connectionSettings": "Verbindungseinstellungen",
     "connectionMode": "Verbindungsmodus",
     "connectionLocal": "Lokal",
@@ -158,14 +158,14 @@
       "unavailableHint": "Verbinden Sie dieses Browserprofil mit bsk, um die Anweisungen zu kopieren.",
       "copyButton": "Anweisungen kopieren",
       "copyFailed": "Die Anweisungen konnten nicht kopiert werden. Bitte versuchen Sie es erneut.",
-      "promptTemplate": "Nutze für diese Aufgabe BrowserSkill im Browser {{name}} (Instanz-ID: {{instanceId}}). Starte jede neue Sitzung für diese Aufgabe über die passende Schnittstelle:\nCLI: {{command}}\nMCP: {{toolCall}}\nNutze bei MCP-Tools den Tool-Aufruf. Führe den CLI-Befehl nicht zusätzlich aus.\nWenn diese Instanz nicht verbunden ist, halte an und bitte mich, dieses Profil wieder zu verbinden. Lasse --browser / browser nicht weg und wechsle nicht zu einer anderen Instanz.",
+      "promptTemplate": "Nutze für diese Aufgabe Janus (browser-skill / `bsk`) im Browser {{name}} (Instanz-ID: {{instanceId}}). Starte jede neue Sitzung für diese Aufgabe über die passende Schnittstelle:\nCLI: {{command}}\nMCP: {{toolCall}}\nNutze bei MCP-Tools den Tool-Aufruf. Führe den CLI-Befehl nicht zusätzlich aus.\nWenn diese Instanz nicht verbunden ist, halte an und bitte mich, dieses Profil wieder zu verbinden. Lasse --browser / browser nicht weg und wechsle nicht zu einer anderen Instanz.",
       "title": "Aktueller Browser",
       "unnamed": "Unbenannter Browser"
     },
     "daemonUpgrade": {
       "title": "bsk-Browserdienst aktualisieren",
       "description": "Der laufende bsk-Dienst (Daemon) ist zu alt. Browseraufgaben können erst nach seiner Aktualisierung ausgeführt werden.",
-      "runCommand": "Öffnen Sie auf dem Computer, auf dem der Dienst läuft, ein Terminal und führen Sie Folgendes aus:",
+      "runCommand": "Erstellen Sie bsk in Ihrem geprüften janus-Checkout auf dem Computer, auf dem der Dienst läuft, neu, installieren Sie es und starten Sie den Dienst dann neu:",
       "restart": "Falls dieser Hinweis nach der Aktualisierung weiterhin erscheint, starten Sie den Dienst über das Terminal oder die Host-Anwendung neu, die ihn gestartet hat.",
       "copyButton": "Befehl kopieren",
       "copyFailed": "Kopieren fehlgeschlagen. Kopieren Sie den obigen Befehl manuell.",
@@ -173,7 +173,7 @@
       "protocols": "Dienstprotokoll: {{actual}}. Die Erweiterung benötigt {{required}} oder ein neueres kompatibles Protokoll.",
       "version": "Aktuell ausgeführt: bsk {{version}}",
       "notificationMessage": "Browseraufgaben sind nicht verfügbar. Aktualisieren Sie bsk auf dem Computer, auf dem der Browserdienst läuft, und stellen Sie sicher, dass auch der laufende Dienst aktualisiert wurde.",
-      "toolbarTitle": "BrowserSkill: bsk-Browserdienst aktualisieren",
+      "toolbarTitle": "Janus: bsk-Browserdienst aktualisieren",
       "notificationButton": "Update-Anleitung anzeigen"
     },
     "localAuth": {
@@ -209,7 +209,7 @@
         "replace_mismatch": "Dieser Browser ist {{instance}}; das Ziel ist {{browser}}. Keine Änderungen. Für ein neues Profil bsk daemon pair verwenden; ungenutzte Geräte mit bsk daemon revoke {{browser}} widerrufen.",
         "skip": "Lokale Verifizierung wird übersprungen. Lokale Programme könnten sich als bsk ausgeben und diesen Browser steuern.",
         "server_unverified": "Verifizierung fehlgeschlagen. Ein anderes Programm könnte den Port belegen oder die Kopplung wurde zurückgesetzt. Mit bsk doctor prüfen.",
-        "daemon_too_old": "bsk ist für eine sichere Verbindung zu alt. Führen Sie bsk update aus und versuchen Sie es erneut.",
+        "daemon_too_old": "bsk ist für eine sichere Verbindung zu alt. Erstellen Sie es in Ihrem janus-Checkout neu (cargo build --release -p bsk --locked), installieren Sie es, führen Sie `bsk daemon restart` aus und versuchen Sie es erneut.",
         "busy": "Eine andere Verbindung verifiziert dieses Gerät. Bitte kurz warten."
       }
     }
@@ -233,7 +233,7 @@
     "autoDeny": "Anfrage läuft in {{count}} s ab",
     "deny": "Ablehnen",
     "allow": "Erlauben",
-    "notificationTitle": "BrowserSkill: Agent möchte einen Tab ausleihen",
+    "notificationTitle": "Janus: Agent möchte einen Tab ausleihen",
     "notificationBody": "Genehmigen oder lehnen Sie die Ausleihe von „{{tabTitle}}“ in Ihrem Browser ab."
   },
   "helpRequest": {
@@ -246,7 +246,7 @@
     "collapse": "Einklappen",
     "expand": "Ausklappen",
     "dragHandle": "Zum Verschieben ziehen",
-    "notificationTitle": "BrowserSkill: Agent benötigt Ihre Hilfe"
+    "notificationTitle": "Janus: Agent benötigt Ihre Hilfe"
   },
   "recordOverlay": {
     "recording": "Ihre Aktionen werden aufgezeichnet",
@@ -328,8 +328,8 @@
     "partialLabel": "Teilweiser Verlauf",
     "partialDescription": "Die Aufzeichnung begann um {{time}}. Pausierte Zeiträume wurden nicht aufgezeichnet; siehe die Zeitleiste unten.",
     "inputRedacted": "Eingabeinhalt ausgeblendet",
-    "empty": "Noch keine Aufgaben aufgezeichnet. Künftige BrowserSkill-Vorgänge werden hier angezeigt.",
-    "disconnected": "Der lokale Dienst ist getrennt. Starten Sie den BrowserSkill-Dienst und versuchen Sie es erneut. Der vorhandene Verlauf bleibt auf Ihrem Computer.",
+    "empty": "Noch keine Aufgaben aufgezeichnet. Künftige Janus-Vorgänge werden hier angezeigt.",
+    "disconnected": "Der lokale Dienst ist getrennt. Starten Sie den Janus-Dienst und versuchen Sie es erneut. Der vorhandene Verlauf bleibt auf Ihrem Computer.",
     "unsupported": "Dieser lokale Dienst unterstützt kein Vorgangsprotokoll. Aktualisieren Sie bsk und versuchen Sie es erneut.",
     "requestFailed": "Der Prüfverlauf konnte nicht gelesen oder gespeichert werden. Prüfen Sie den lokalen Speicher und die Verfügbarkeit der Aufgabe, oder versuchen Sie es nach Abschluss der Aufgabe erneut.",
     "privacyShort": "30 Tage lokal gespeichert. Eingabeinhalt ist ausgeblendet.",
@@ -437,7 +437,7 @@
     "disconnected": "Verbinden Sie den Browser, um das Debugging zu starten.",
     "emptyTitle": "Mit einer Debugging-Aufgabe beginnen",
     "emptyHelp": "Nennen Sie Ihrem Agenten die Website und das Problem. Er kann eine Aufgabe erstellen und die Aufzeichnung starten.",
-    "prompt": "Nutze das Website-Debugging von BrowserSkill. Starte die Aufzeichnung, bevor du die Seite aufrufst und das Problem reproduzierst. Zeichne Anfragen, Antworten, Konsole und Seitenkontext auf und untersuche das Problem anhand dieser Belege. Beende die Aufzeichnung und exportiere die Ergebnisse, damit ich sie prüfen kann.",
+    "prompt": "Nutze das Website-Debugging von Janus (browser-skill / `bsk`). Starte die Aufzeichnung, bevor du die Seite aufrufst und das Problem reproduzierst. Zeichne Anfragen, Antworten, Konsole und Seitenkontext auf und untersuche das Problem anhand dieser Belege. Beende die Aufzeichnung und exportiere die Ergebnisse, damit ich sie prüfen kann.",
     "copyPrompt": "Agent-Prompt kopieren",
     "copied": "Kopiert",
     "copyFailed": "Kopieren fehlgeschlagen. Versuchen Sie es erneut.",

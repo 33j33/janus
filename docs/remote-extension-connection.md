@@ -1,5 +1,8 @@
 # Remote browser connections
 
+> [!NOTE]
+> **Janus:** the extension only accepts connections to this machine (`127.0.0.1`, `localhost`, `::1`), so a browser on another computer cannot pair with a server over WSS. Run the agent and browser on the same computer, or forward the server's bsk listener to the browser computer's loopback (for example SSH local port forwarding) so the extension connects to `127.0.0.1`.
+
 An Agent can run on a server while the BrowserSkill extension controls a browser on the user's computer. The extension initiates an outbound connection; the user's computer needs no inbound port. Tasks continue to use separate Agent Windows, including the existing borrow-and-return flow for user tabs.
 
 `bsk` includes device pairing, connection authentication, credential renewal and revocation. No account system or authentication gateway is required. Alternatively, the extension can pair with a third-party gateway implementing the protocol below.
@@ -17,9 +20,9 @@ bsk daemon start
 # Equivalent: bsk daemon start --mode local
 ```
 
-It listens on loopback and permits unpaired local connections by default. Local
-pairing is optional: run `bsk daemon pair` and paste the local link into the
-extension’s connection settings to verify identity. See [local pairing](local-pairing.md).
+It listens on loopback and, in Janus, requires local pairing by default: run
+`bsk daemon pair` and paste the local link into the extension’s connection settings.
+Unpaired connections are refused. See [local pairing](local-pairing.md).
 Remote connections still require pairing; local keys and remote grants are separate.
 
 Select **Local connection** to leave a remote connection; this ends its current

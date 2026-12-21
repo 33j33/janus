@@ -71,3 +71,6 @@ pnpm ext:zip:firefox
 # Verify precompiled function registry (zero eval gate)
 pnpm firefox:registry:check
 ```
+
+> [!NOTE]
+> **Loading Janus in Firefox:** Janus is not signed by Mozilla. On Firefox Release, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `apps/extension/dist/firefox-mv3/manifest.json`. Firefox removes temporary add-ons when it restarts, including the restart done by `bsk browser enhance`, so load it again afterwards. Firefox Developer Edition, Nightly and ESR can keep an unsigned add-on installed if you set `xpinstall.signatures.required` to `false` in `about:config` and install the zip from `pnpm ext:zip:firefox`. Pair it with `bsk daemon pair` after loading.

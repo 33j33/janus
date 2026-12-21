@@ -526,8 +526,7 @@ impl EnhanceCoordinator {
                 action: EnhanceConsentAction::RestoreNormal,
                 capability: None,
                 reason: Some(
-                    "All BrowserSkill sessions have ended. Restart Firefox back to normal mode?"
-                        .into(),
+                    "All Janus sessions have ended. Restart Firefox back to normal mode?".into(),
                 ),
                 affected_sessions: Vec::new(),
                 privacy_warnings: Vec::new(),

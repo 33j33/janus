@@ -1,3 +1,14 @@
+> [!IMPORTANT]
+> **Janus is an unofficial, security-hardened fork of [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill).** It is **not affiliated with, endorsed by, or supported by Tencent.** "BrowserSkill" and related names belong to their owners; the extension here is renamed **Janus** with its own icon and add-on ID.
+>
+> **Differences from upstream:**
+> - **No built-in auto-update.** `bsk update` and the daemon never contact Tencent's servers or upstream releases; updates come only from rebuilding a reviewed checkout (or an explicit `BSK_UPDATE_MANIFEST_URL`).
+> - **Local pairing is required by default** in both the daemon and the extension. Run `bsk daemon pair` and paste the link into the extension. `bsk daemon trust-local on` relaxes only the daemon; the Janus extension always requires pairing.
+> - **The extension's Remote mode only accepts this machine** (`127.0.0.1`, `localhost`, `::1`).
+> - **Tab-borrow approval needs a real click.** Page scripts cannot approve it.
+>
+> The store links and install script below install **upstream** BrowserSkill, not Janus. Janus currently has no prebuilt releases; build the CLI (`cargo build --release -p bsk --locked`) and the extension (`pnpm install --frozen-lockfile --ignore-scripts && pnpm ext:build`, then **Load unpacked** `apps/extension/dist/chrome-mv3`). Issues are disabled on this fork. Bugs in upstream behaviour belong with [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill/issues); please don't report Janus-specific changes there.
+
 # BrowserSkill
 
 <p align="center">
@@ -19,7 +30,6 @@
 </p>
 
 <p align="center">
-  English · <a href="README.zh-CN.md">中文</a><br />
   <a href="https://browserskill.weixin.qq.com/">Website</a> ·
   <a href="#see-it-in-action">Demo</a> ·
   <a href="#what-you-can-do">Features</a> ·
@@ -95,29 +105,23 @@ For local automation, you need **an AI agent + the `bsk` CLI + the browser exten
 Send this to your agent:
 
 ```text
-Set up browser-skill on this machine by following https://raw.githubusercontent.com/Tencent/BrowserSkill/main/AGENT_INSTALL.md
+Set up Janus (browser-skill / bsk) on this machine by following AGENT_INSTALL.md in my reviewed janus checkout (https://github.com/33j33/janus/blob/main/AGENT_INSTALL.md). Do not use Tencent's installers or store listings.
 ```
 
-The guide covers CLI installation, skill setup, connection checks, and a first browser task. You will still need to install the extension in the browser you want to use:
-
-**[Install for Chrome](https://chromewebstore.google.com/detail/hhcmgoofomhgciiibhipgmgkgnoenaoi)** · **[Install for Edge](https://microsoftedge.microsoft.com/addons/detail/browserskill/emacgiaaaiojkkpkddmmdfhmokgmnikg)** · **[Firefox guide & builds](docs/firefox.md)**
+The guide covers building the CLI from source, skill setup, pairing, connection checks, and a first browser task. The Janus extension is not in any store: build it and **Load unpacked** (see the notice at the top; for Firefox see the [Firefox guide](docs/firefox.md)).
 
 <details>
 <summary><b>Manual setup</b></summary>
 
 #### 1. Install the CLI
 
-macOS / Linux:
+Janus has no prebuilt releases or install script. Build it from your reviewed checkout (Rust toolchain required). Do not use Tencent's `install.sh` / `install.ps1`; they install upstream BrowserSkill.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Tencent/BrowserSkill/main/install.sh | sh
+cargo build --release -p bsk --locked
+mkdir -p "${BSK_INSTALL_DIR:-$HOME/.local/bin}"
+install -m 0755 target/release/bsk "${BSK_INSTALL_DIR:-$HOME/.local/bin}/bsk"
 export PATH="${BSK_INSTALL_DIR:-$HOME/.local/bin}:$PATH"
-```
-
-Windows PowerShell:
-
-```powershell
-irm https://raw.githubusercontent.com/Tencent/BrowserSkill/main/install.ps1 | iex
 ```
 
 By default, the binary is installed under `~/.local/bin`. Check it in the terminal or agent environment that will use it:
@@ -130,7 +134,7 @@ If an already-running agent cannot find `bsk`, restart it to pick up the new PAT
 
 #### 2. Connect the extension
 
-Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/hhcmgoofomhgciiibhipgmgkgnoenaoi), [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/browserskill/emacgiaaaiojkkpkddmmdfhmokgmnikg), or the Firefox MV3 package on [GitHub Releases](https://github.com/Tencent/BrowserSkill/releases) (see [Firefox guide](docs/firefox.md)), enable the connection and start using it. Local pairing is optional: an unpaired connection stays usable and shows an identity warning. To verify the connection, run `bsk daemon pair` and paste its link into **Connection settings → Pairing link**. Pairing is remembered across restarts and upgrades; a paired connection never automatically skips verification after a failure. See [local pairing](docs/local-pairing.md).
+**Janus:** load the extension unpacked from your own build (`apps/extension/dist/chrome-mv3`, see the notice at the top), enable the connection, then pair it. The Janus daemon and extension refuse unpaired connections. The [Chrome Web Store](https://chromewebstore.google.com/detail/hhcmgoofomhgciiibhipgmgkgnoenaoi), [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/browserskill/emacgiaaaiojkkpkddmmdfhmokgmnikg) and [GitHub Releases](https://github.com/Tencent/BrowserSkill/releases) builds are **upstream BrowserSkill, not Janus**; they lack the Janus changes. To pair, run `bsk daemon pair` and paste its link into **Connection settings → Pairing link**. Pairing is remembered across restarts and upgrades; a paired connection never automatically skips verification after a failure. See [local pairing](docs/local-pairing.md).
 
 #### 3. Install the skill for your agent
 
@@ -215,6 +219,9 @@ If the window is absent from the list, confirm you're using the `BSK_HOME` from 
 
 ## DeepSeek Harness plugin
 
+> [!WARNING]
+> **Janus:** don't use this npm plugin. It is upstream's package and can run Tencent's installer, replacing the Janus `bsk`. Install the skill with `bsk install-skill --harness dsh` instead.
+
 The lightweight [DSH plugin](packages/dsh-plugin-browserskill/README.md) (`@wxg-prc-cpg/browser-skill-dsh-plugin`) packages the canonical `browser-skill` CLI skill for DeepSeek Harness profiles, automatically adds `~/.local/bin` (or a configured `bskPath`) to the host `PATH`, and bundles an on-demand `bsk` CLI + extension setup flow when `bsk` is not yet installed. Under the hood, it shares the exact same `bsk` CLI, daemon (`DSH_SESSION_ID` implicit scoping), and Agent Window runtime as every other agent.
 
 ```sh
@@ -277,6 +284,9 @@ borrow tabs, and all incognito windows in a profile share login state with each 
 
 ### Run the agent on a server
 
+> [!NOTE]
+> **Janus:** the extension only accepts connections to this machine (`127.0.0.1`, `localhost`, `::1`), so a browser on another computer cannot pair with a server over WSS. Run the agent and browser on the same computer, or forward the server's bsk listener to the browser computer's loopback (for example SSH local port forwarding) so the extension connects to `127.0.0.1`.
+
 Keep the browser and its logins on your computer while the agent, CLI, and daemon run on a server. Pair the extension with that server over authenticated WSS; the browser initiates the connection, so your computer needs no inbound port.
 
 The built-in server supports device pairing, renewal, and revocation. The `bsk upload` and `bsk download` file-transfer commands remain local-only. Authorized video exports can write to the CLI machine, including a remote server; Save MP4 as in the extension writes to the browser computer. [Remote connection guide](docs/remote-extension-connection.md)
@@ -310,6 +320,9 @@ These features offer export and deletion. Stopping a task or disconnecting does 
 [Privacy policy](apps/extension/PRIVACY.md) · [Operation audit](docs/operation-audit.md) · [Debugging retention and limits](docs/website-debugging.md#history-and-export)
 
 ## Updating
+
+> [!NOTE]
+> **Janus:** `bsk update` and the daemon's automatic updates are disabled (they work only with an explicit `BSK_UPDATE_MANIFEST_URL`). To update, pull and review upstream changes in your janus checkout, then rebuild and reinstall the CLI (`cargo build --release -p bsk --locked`, then `install` it as in Manual setup), run `bsk daemon restart`, rebuild the extension (`pnpm ext:build`) and click **reload** on it in `chrome://extensions`. The `bsk update`, download-source, auto-update and browser-store instructions below describe upstream BrowserSkill and do not apply to Janus.
 
 **Keep the CLI, running daemon, and browser extension on matching protocol 2.x releases (current `2.1`, compatible with `2.0`).** Updating only the binary leaves a foreground or externally managed daemon on its previous version until its host restarts it.
 
@@ -383,18 +396,17 @@ The CLI is built under `target/release/`; load `apps/extension/dist/chrome-mv3/`
 | `packages/ui`, `packages/i18n`, `packages/vom` | Shared UI, localization, and page observation |
 | `evals/browser` | Local test pages and browser capability evaluations |
 
-Run `cargo test --workspace --locked`, `pnpm ext:test`, and `pnpm lint` for the relevant checks. See the [browser evaluation guide](evals/browser/README.md) for reproducible browser cases. Bug reports and focused contributions are welcome through [GitHub Issues](https://github.com/Tencent/BrowserSkill/issues) and pull requests; remove sensitive data before attaching browser evidence.
+Run `cargo test --workspace --locked`, `pnpm ext:test`, and `pnpm lint` for the relevant checks. See the [browser evaluation guide](evals/browser/README.md) for reproducible browser cases. Issues are disabled on this fork. Report upstream-behaviour bugs to [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill/issues), not Janus-specific changes; remove sensitive data before attaching browser evidence.
 
 For substantial changes to browser interactions, observations, control policy, or CLI/extension communication, we recommend the optional [Agent-driven PR self-check](evals/browser/README.md#optional-agent-driven-pr-self-check) before opening a PR. It tests your current branch through Bsk and records end-to-end evidence. This is not a requirement for opening or merging a PR and does not replace the checks above.
 
 The extension interface supports English, Simplified and Traditional Chinese, Korean, Japanese, French, Italian, Spanish, German, and Brazilian Portuguese. See [localization](packages/i18n/README.md) to contribute translations.
 
-## Contributors
+## Upstream BrowserSkill contributors
 
-Thank you to everyone who contributes code, documentation, translations, and feedback.
+Janus is built on the work of the upstream BrowserSkill contributors below. Thank you for the code, documentation, translations, and feedback.
 
 <!-- CONTRIBUTORS:START -->
-<!-- Generated by node scripts/update-readme-contributors.mjs -->
 <p align="center">
   <a href="https://github.com/TencentXiaowei"><img src="https://avatars.githubusercontent.com/u/87162611?s=96&amp;v=4" width="48" height="48" alt="TencentXiaowei" title="TencentXiaowei" /></a>
   <a href="https://github.com/iuyo5678"><img src="https://avatars.githubusercontent.com/u/5351707?s=96&amp;v=4" width="48" height="48" alt="iuyo5678" title="iuyo5678" /></a>
@@ -470,8 +482,7 @@ Thank you to everyone who contributes code, documentation, translations, and fee
 <!-- CONTRIBUTORS:END -->
 
 <p align="center">
-  <a href="https://github.com/Tencent/BrowserSkill/graphs/contributors">See contributions on GitHub</a> ·
-  <a href="https://github.com/Tencent/BrowserSkill/issues">Share an issue or idea</a>
+  <a href="https://github.com/Tencent/BrowserSkill/graphs/contributors">See upstream contributions on GitHub</a>
 </p>
 
 ## License

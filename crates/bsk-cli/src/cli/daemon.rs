@@ -353,7 +353,7 @@ fn maintain(
                     daemon::local_auth::maintenance::execute_legacy_remote(&home, method, params)
                 }
                 Err(error) => Err(anyhow::anyhow!(
-                    "{}; if the daemon is older, run `bsk update` and restart it",
+                    "{}; if the daemon is older, rebuild and reinstall bsk from your reviewed janus checkout, then restart it",
                     error.message
                 )),
             }

@@ -14,7 +14,7 @@ import { parseArgs } from "node:util";
 const root = new URL("../", import.meta.url);
 const start = "<!-- CONTRIBUTORS:START -->";
 const end = "<!-- CONTRIBUTORS:END -->";
-const readmes = ["README.md", "README.zh-CN.md"];
+const readmes = ["README.md"];
 
 export async function fetchContributors({
   token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN,

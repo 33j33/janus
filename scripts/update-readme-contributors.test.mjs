@@ -11,7 +11,7 @@ import {
   verifyContributorChanges,
 } from "./update-readme-contributors.mjs";
 
-const names = ["README.md", "README.zh-CN.md"];
+const names = ["README.md"];
 const empty = "<!-- CONTRIBUTORS:START -->\n<!-- CONTRIBUTORS:END -->";
 const person = (id, login = `user-${id}`) => ({ id, login, type: "User" });
 async function fixture(t) {
@@ -60,17 +60,17 @@ test("filters bots/anonymous authors and rejects empty or malformed data without
   );
 });
 
-test("validates both marker pairs before changing either README", async (t) => {
+// janus: only README.md remains (README.zh-CN.md removed), so validate its markers alone.
+test("rejects a README without exactly one marker pair", async (t) => {
   const directory = await fixture(t);
-  const first = await readFile(new URL(names[0], directory), "utf8");
   for (const invalid of [
     "No markers",
     `${empty}\n${empty}`,
     "<!-- CONTRIBUTORS:END --><!-- CONTRIBUTORS:START -->",
   ]) {
-    await writeFile(new URL(names[1], directory), invalid);
+    await writeFile(new URL(names[0], directory), invalid);
     await assert.rejects(updateReadmes([person(1)], directory), /exactly one/);
-    assert.equal(await readFile(new URL(names[0], directory), "utf8"), first);
+    assert.equal(await readFile(new URL(names[0], directory), "utf8"), invalid);
   }
 });
 

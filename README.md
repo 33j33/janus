@@ -1,3 +1,14 @@
+> [!IMPORTANT]
+> **Janus is an unofficial, security-hardened fork of [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill).** It is **not affiliated with, endorsed by, or supported by Tencent.** "BrowserSkill" and related names belong to their owners; the extension here is renamed **Janus** with its own icon and add-on ID.
+>
+> **Differences from upstream:**
+> - **No built-in auto-update.** `bsk update` and the daemon never contact Tencent's servers or upstream releases; updates come only from rebuilding a reviewed checkout (or an explicit `BSK_UPDATE_MANIFEST_URL`).
+> - **Local pairing is required by default** in both the daemon and the extension. Run `bsk daemon pair` and paste the link into the extension (`bsk daemon trust-local on` restores upstream behaviour).
+> - **The extension's Remote mode only accepts this machine** (`127.0.0.1`, `localhost`, `::1`).
+> - **Tab-borrow approval needs a real click.** Page scripts cannot approve it.
+>
+> The store links and install script below install **upstream** BrowserSkill, not Janus. Janus currently has no prebuilt releases; build the CLI (`cargo build --release -p bsk --locked`) and the extension (`pnpm install --frozen-lockfile --ignore-scripts && pnpm ext:build`, then **Load unpacked** `apps/extension/dist/chrome-mv3`). Report Janus-specific issues here; report upstream bugs to Tencent/BrowserSkill.
+
 # BrowserSkill
 
 <p align="center">
@@ -19,7 +30,6 @@
 </p>
 
 <p align="center">
-  English · <a href="README.zh-CN.md">中文</a><br />
   <a href="https://browserskill.weixin.qq.com/">Website</a> ·
   <a href="#see-it-in-action">Demo</a> ·
   <a href="#what-you-can-do">Features</a> ·
@@ -130,7 +140,7 @@ If an already-running agent cannot find `bsk`, restart it to pick up the new PAT
 
 #### 2. Connect the extension
 
-Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/hhcmgoofomhgciiibhipgmgkgnoenaoi), [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/browserskill/emacgiaaaiojkkpkddmmdfhmokgmnikg), or the Firefox MV3 package on [GitHub Releases](https://github.com/Tencent/BrowserSkill/releases) (see [Firefox guide](docs/firefox.md)), enable the connection and start using it. Local pairing is optional: an unpaired connection stays usable and shows an identity warning. To verify the connection, run `bsk daemon pair` and paste its link into **Connection settings → Pairing link**. Pairing is remembered across restarts and upgrades; a paired connection never automatically skips verification after a failure. See [local pairing](docs/local-pairing.md).
+Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/hhcmgoofomhgciiibhipgmgkgnoenaoi), [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/browserskill/emacgiaaaiojkkpkddmmdfhmokgmnikg), or the Firefox MV3 package on [GitHub Releases](https://github.com/Tencent/BrowserSkill/releases) (see [Firefox guide](docs/firefox.md)), enable the connection and start using it. In Janus, local pairing is required: an unpaired connection is refused until you pair (upstream makes it optional). To verify the connection, run `bsk daemon pair` and paste its link into **Connection settings → Pairing link**. Pairing is remembered across restarts and upgrades; a paired connection never automatically skips verification after a failure. See [local pairing](docs/local-pairing.md).
 
 #### 3. Install the skill for your agent
 

@@ -405,8 +405,8 @@ export function HelpRequestOverlay({ request }: Props) {
     <>
       <style>{`
         @keyframes bsk-help-flash {
-          0%, 100% { box-shadow: 0 0 0 2px rgba(249,115,22,0.9), 0 0 12px 2px rgba(249,115,22,0.5); }
-          50% { box-shadow: 0 0 0 3px rgba(249,115,22,1), 0 0 22px 6px rgba(249,115,22,0.8); }
+          0%, 100% { box-shadow: 0 0 0 2px rgb(var(--janus-accent-rgb, 249 115 22) / 0.9), 0 0 12px 2px rgb(var(--janus-accent-rgb, 249 115 22) / 0.5); }
+          50% { box-shadow: 0 0 0 3px rgb(var(--janus-accent-rgb, 249 115 22) / 1), 0 0 22px 6px rgb(var(--janus-accent-rgb, 249 115 22) / 0.8); }
         }
 
         .bsk-help-banner {
@@ -428,7 +428,7 @@ export function HelpRequestOverlay({ request }: Props) {
           background: #fff;
           border-radius: 16px;
           padding: 16px;
-          box-shadow: 0 12px 40px rgba(124,45,18,0.18), 0 2px 8px rgba(0,0,0,0.1);
+          box-shadow: 0 12px 40px rgb(var(--janus-shadow-rgb, 124 45 18) / 0.18), 0 2px 8px rgba(0,0,0,0.1);
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
           transition:
             padding var(--bsk-help-duration) var(--bsk-help-ease),
@@ -650,7 +650,7 @@ export function HelpRequestOverlay({ request }: Props) {
         .bsk-help-btn-continue {
           cursor: pointer;
           border: none;
-          background: #f97316;
+          background: var(--janus-action, #f97316);
           border-radius: 8px;
           font-size: 13px;
           font-weight: 600;

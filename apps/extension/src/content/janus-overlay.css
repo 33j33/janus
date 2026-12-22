@@ -1,0 +1,60 @@
+/*
+ * Janus theme for in-page overlays (shadow root). Overrides upstream's
+ * --bsk-coop-* tokens from overlay.css with the Janus icon colours (slate +
+ * teal). Doubled class selectors out-rank upstream's single-class rules
+ * regardless of order, so overlay.css itself stays untouched apart from the
+ * import. The tab-borrow card (BorrowConfirmationOverlay) keeps upstream's
+ * orange Allow button by design.
+ */
+
+:host {
+  /* Used by ControlGlow / HelpRequestOverlay via var(..., <upstream orange>). */
+  --janus-accent-rgb: 20 184 166; /* teal-500, the icon's teal */
+
+  /* Help banner is always white, so its action stays teal-700 in both schemes
+     (white text ~5.5:1). */
+  --janus-action: #0f766e;
+  --janus-shadow-rgb: 15 23 42; /* slate-900 */
+}
+
+.bsk-cooperation.bsk-cooperation,
+.bsk-cooperation-target.bsk-cooperation-target {
+  --bsk-coop-orange: #14b8a6;
+  --bsk-coop-ink: #115e59;
+  --bsk-coop-soft: #f0fdfa;
+  --bsk-coop-action: #0f766e; /* teal-700: white text ~5.5:1 */
+  --bsk-coop-action-text: #fff;
+  --bsk-coop-surface: #fcfdfd;
+  --bsk-coop-text: #1e293b;
+  --bsk-coop-muted: #64748b;
+  --bsk-coop-line: #e2e8f0;
+  --bsk-coop-warm-line: #ccfbf1;
+  --bsk-coop-hover: #f1f5f9;
+  --bsk-coop-shadow: rgb(15 23 42 / 12%);
+}
+@media (prefers-color-scheme: dark) {
+  :host {
+    --janus-accent-rgb: 45 212 191; /* teal-400 */
+  }
+
+  .bsk-cooperation.bsk-cooperation,
+  .bsk-cooperation-target.bsk-cooperation-target {
+    --bsk-coop-orange: #2dd4bf;
+    --bsk-coop-ink: #5eead4;
+    --bsk-coop-soft: #12302e;
+    --bsk-coop-action: #2dd4bf;
+    --bsk-coop-action-text: #042f2e;
+    --bsk-coop-surface: #1e293b;
+    --bsk-coop-text: #f1f5f9;
+    --bsk-coop-muted: #94a3b8;
+    --bsk-coop-line: #334155;
+    --bsk-coop-warm-line: #115e59;
+    --bsk-coop-hover: #273449;
+    --bsk-coop-shadow: rgb(0 0 0 / 36%);
+  }
+}
+
+/* Target ring halo (hard-coded orange upstream). */
+.bsk-cooperation-target.bsk-cooperation-target {
+  box-shadow: 0 0 0 5px rgb(var(--janus-accent-rgb) / 16%);
+}

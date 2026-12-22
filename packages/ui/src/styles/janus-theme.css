@@ -1,0 +1,56 @@
+/*
+ * Janus theme: re-colours the shared extension UI to match the Janus icon
+ * (slate #1e293b + teal #14b8a6). Upstream's tokens in tailwind.css are left
+ * untouched; these selectors are slightly more specific (`html:root`,
+ * `html.dark`) so they win regardless of import order, keeping upstream
+ * merges conflict-free. Warning (amber) and destructive (red) colours are
+ * intentionally not overridden.
+ */
+
+html:root {
+  --background: oklch(0.99 0.004 240);
+  --foreground: oklch(0.21 0.03 262);
+  --card: oklch(0.995 0.003 240 / 0.82);
+  --card-foreground: oklch(0.21 0.03 262);
+  --primary: oklch(0.6 0.118 185); /* teal-600: white text stays readable */
+  --primary-foreground: oklch(0.99 0.01 185);
+  --secondary: oklch(0.96 0.03 185);
+  --secondary-foreground: oklch(0.32 0.06 190);
+  --muted: oklch(0.965 0.007 250);
+  --muted-foreground: oklch(0.55 0.04 257);
+  --accent: oklch(0.96 0.03 185);
+  --accent-foreground: oklch(0.32 0.06 190);
+  --border: oklch(0.92 0.013 255);
+  --input: oklch(0.92 0.013 255);
+  --ring: oklch(0.6 0.118 185);
+}
+
+html.dark {
+  --background: oklch(0.21 0.035 264); /* slate-900 */
+  --foreground: oklch(0.97 0.007 250);
+  --card: oklch(0.255 0.035 262 / 0.82);
+  --card-foreground: oklch(0.97 0.007 250);
+  --primary: oklch(0.78 0.15 182); /* teal-400 */
+  --primary-foreground: oklch(0.22 0.045 190);
+  --secondary: oklch(0.3 0.04 205);
+  --secondary-foreground: oklch(0.97 0.007 250);
+  --muted: oklch(0.28 0.035 262); /* slate-800, the icon's dark half */
+  --muted-foreground: oklch(0.72 0.035 256);
+  --accent: oklch(0.3 0.04 205);
+  --accent-foreground: oklch(0.97 0.007 250);
+  --border: oklch(0.35 0.035 260);
+  --input: oklch(0.35 0.035 260);
+  --ring: oklch(0.78 0.15 182);
+}
+
+/* Website-debugging page accent (entrypoints/debug/style.css). */
+.debug-workspace.debug-workspace {
+  --debug-accent: #0f766e;
+  --debug-tint: #f0fdfa;
+}
+@media (prefers-color-scheme: dark) {
+  .debug-workspace.debug-workspace {
+    --debug-accent: #5eead4;
+    --debug-tint: #12302e;
+  }
+}

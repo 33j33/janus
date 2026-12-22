@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./janus-overlay.css"; /* janus: icon-matched theme */
 @source "../content";
 
 :host([data-bsk-overlay-surface]) {

@@ -10,7 +10,11 @@
 :host {
   /* Used by ControlGlow / HelpRequestOverlay via var(..., <upstream orange>). */
   --janus-accent-rgb: 20 184 166; /* teal-500, the icon's teal */
-  --janus-action: #0d9488; /* teal-600 */
+
+  /* Help banner is always white, so its action stays teal-700 in both schemes
+     (white text ~5.5:1). */
+  --janus-action: #0f766e;
+  --janus-shadow-rgb: 15 23 42; /* slate-900 */
 }
 
 .bsk-cooperation.bsk-cooperation,
@@ -18,7 +22,7 @@
   --bsk-coop-orange: #14b8a6;
   --bsk-coop-ink: #115e59;
   --bsk-coop-soft: #f0fdfa;
-  --bsk-coop-action: #0d9488;
+  --bsk-coop-action: #0f766e; /* teal-700: white text ~5.5:1 */
   --bsk-coop-action-text: #fff;
   --bsk-coop-surface: #fcfdfd;
   --bsk-coop-text: #1e293b;
@@ -31,7 +35,6 @@
 @media (prefers-color-scheme: dark) {
   :host {
     --janus-accent-rgb: 45 212 191; /* teal-400 */
-    --janus-action: #14b8a6;
   }
 
   .bsk-cooperation.bsk-cooperation,

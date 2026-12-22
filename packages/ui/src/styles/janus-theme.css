@@ -12,7 +12,7 @@ html:root {
   --foreground: oklch(0.21 0.03 262);
   --card: oklch(0.995 0.003 240 / 0.82);
   --card-foreground: oklch(0.21 0.03 262);
-  --primary: oklch(0.6 0.118 185); /* teal-600: white text stays readable */
+  --primary: oklch(0.511 0.096 186); /* teal-700: white text meets WCAG AA (~5.5:1) */
   --primary-foreground: oklch(0.99 0.01 185);
   --secondary: oklch(0.96 0.03 185);
   --secondary-foreground: oklch(0.32 0.06 190);
@@ -22,7 +22,7 @@ html:root {
   --accent-foreground: oklch(0.32 0.06 190);
   --border: oklch(0.92 0.013 255);
   --input: oklch(0.92 0.013 255);
-  --ring: oklch(0.6 0.118 185);
+  --ring: oklch(0.511 0.096 186);
 }
 
 html.dark {

@@ -108,14 +108,14 @@ Send this to your agent:
 Set up Janus (browser-skill / bsk) on this machine by following AGENT_INSTALL.md in my reviewed janus checkout (https://github.com/33j33/janus/blob/main/AGENT_INSTALL.md). Do not use Tencent's installers or store listings.
 ```
 
-The guide covers building the CLI from source, skill setup, pairing, connection checks, and a first browser task. The Janus extension is not in any store: build it and **Load unpacked** (see the notice at the top; for Firefox see the [Firefox guide](docs/firefox.md)).
+The guide covers installing the CLI (release or source), skill setup, pairing, connection checks, and a first browser task. The Janus extension is not in any store: download it from the [Janus releases](https://github.com/33j33/janus/releases) or [build it](#build-from-source), then load it as in [step 2](#2-connect-the-extension).
 
 <details>
 <summary><b>Manual setup</b></summary>
 
 #### 1. Install the CLI
 
-On an Apple Silicon Mac, install the latest Janus release with `curl -fsSL https://raw.githubusercontent.com/33j33/janus/main/install-janus.sh | sh` (it verifies the release checksum). Otherwise build it from your reviewed checkout (Rust toolchain required), as below. Do not use Tencent's `install.sh` / `install.ps1`; they install upstream BrowserSkill. See [docs/janus.md](docs/janus.md).
+On an Apple Silicon Mac, install the latest Janus release with `curl -fsSL https://raw.githubusercontent.com/33j33/janus/main/install-janus.sh | sh` (it verifies the release checksum). Otherwise build it from your reviewed checkout (see [Build from source](#build-from-source) for what you need), as below. Do not use Tencent's `install.sh` / `install.ps1`; they install upstream BrowserSkill. See [docs/janus.md](docs/janus.md).
 
 ```sh
 cargo build --release -p bsk --locked
@@ -134,7 +134,14 @@ If an already-running agent cannot find `bsk`, restart it to pick up the new PAT
 
 #### 2. Connect the extension
 
-**Janus:** load the extension unpacked from your own build (`apps/extension/dist/chrome-mv3`, see the notice at the top), enable the connection, then pair it. The Janus daemon and extension refuse unpaired connections. The [Chrome Web Store](https://chromewebstore.google.com/detail/hhcmgoofomhgciiibhipgmgkgnoenaoi), [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/browserskill/emacgiaaaiojkkpkddmmdfhmokgmnikg) and [GitHub Releases](https://github.com/Tencent/BrowserSkill/releases) builds are **upstream BrowserSkill, not Janus**; they lack the Janus changes. To pair, run `bsk daemon pair` and paste its link into **Connection settings → Pairing link**. Pairing is remembered across restarts and upgrades; a paired connection never automatically skips verification after a failure. See [local pairing](docs/local-pairing.md).
+**Janus:** download the extension from the [Janus releases](https://github.com/33j33/janus/releases) (or [build it](#build-from-source)) and load it:
+
+- **Chrome / Edge:** unzip `janus-extension-<version>-chrome.zip` into a folder you will keep, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the folder. Keep the folder in place: the extension ID, and so your pairing, depends on it.
+- **Firefox:** open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `janus-extension-<version>-firefox.zip`. Release Firefox removes it on restart; see the [Firefox guide](docs/firefox.md).
+
+Then enable the connection and pair it: run `bsk daemon pair` and paste its link into **Connection settings → Pairing link**. The Janus daemon and extension refuse unpaired connections. Pairing is remembered across restarts and upgrades; a paired connection never automatically skips verification after a failure. See [local pairing](docs/local-pairing.md).
+
+The [Chrome Web Store](https://chromewebstore.google.com/detail/hhcmgoofomhgciiibhipgmgkgnoenaoi), [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/browserskill/emacgiaaaiojkkpkddmmdfhmokgmnikg) and [Tencent's GitHub Releases](https://github.com/Tencent/BrowserSkill/releases) builds are **upstream BrowserSkill, not Janus**; they lack the Janus changes.
 
 #### 3. Install the skill for your agent
 
@@ -357,6 +364,7 @@ Stop the daemon in its owning host or supervisor, update with `bsk update --yes 
 
 | Goal | Guide |
 | --- | --- |
+| Install, build and run Janus | [Janus setup guide](docs/janus.md) |
 | Install and verify with an agent | [Agent setup](AGENT_INSTALL.md) |
 | Investigate a website or API | [Website debugging](docs/website-debugging.md) |
 | Capture long pages | [Full-page screenshots](docs/long-screenshot.md) |
@@ -377,15 +385,29 @@ Stop the daemon in its owning host or supervisor, update with `bsk update --yes 
 
 ## For Developers
 
-The repository is a Rust + pnpm workspace. For a source build, use Rust stable, Node.js 22, and the pnpm version declared in `package.json`:
+The repository is a Rust + pnpm workspace.
+
+### Build from source
+
+The bare minimum to build both parts yourself (the Janus releases are built the same way):
+
+| Part | You need | Notes |
+| --- | --- | --- |
+| CLI (`bsk`) | **Rust** via [rustup](https://rustup.rs) (stable, 1.89+; `rust-toolchain.toml` selects it) and a **C compiler** | macOS: Xcode Command Line Tools (`xcode-select --install`). Linux: `gcc` or `clang` plus `make` (e.g. `build-essential`). Windows: Visual Studio Build Tools (C++). No OpenSSL needed (TLS uses `rustls`); `cmake` (or, on Windows, NASM) only if the `aws-lc-sys` build asks for it. Allow about 3–4 GB of disk for `target/`. |
+| Extension | **Node.js** 20.19+ or 22.12+ and **pnpm** 10.17 (via Corepack: `corepack enable`) | Rust is not needed for the extension (the generated protocol files are committed). Allow about 400 MB for `node_modules`. |
 
 ```sh
-pnpm install --frozen-lockfile
-cargo build --release --locked
-pnpm ext:build
+# CLI
+cargo build --release -p bsk --locked          # -> target/release/bsk
+
+# Extension (dependency install scripts disabled; wxt prepare runs explicitly)
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm --filter @browser-skill/extension exec wxt prepare
+pnpm ext:build                                 # Chrome/Edge -> apps/extension/dist/chrome-mv3
+pnpm ext:build:firefox                         # Firefox     -> apps/extension/dist/firefox-mv3
 ```
 
-The CLI is built under `target/release/`; load `apps/extension/dist/chrome-mv3/` as an unpacked Chrome/Edge extension (or build Firefox with `pnpm ext:build:firefox` to `apps/extension/dist/firefox-mv3/`). For extension development, use `pnpm ext:dev` or `pnpm ext:dev:firefox`.
+Install the CLI as in [Manual setup step 1](#1-install-the-cli) and load the extension as in [step 2](#2-connect-the-extension). For extension development, use `pnpm ext:dev` or `pnpm ext:dev:firefox`.
 
 | Directory | Component |
 | --- | --- |
